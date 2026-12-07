@@ -1,0 +1,3801 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f4f7ee" />
+  <meta name="description" content="서울대 한국어 2A 第1–2课 单词与语法学习工具" />
+  <title>서울대 한국어 2A · 单词与语法</title>
+  <style>
+/* ============================================================
+   서울대 한국어 2A · 学习 App 样式
+   移动端优先，桌面端居中成“手机”卡片
+   ============================================================ */
+
+:root {
+  --lime: #9ccc3c;
+  --lime-soft: #eaf5d4;
+  --green: #12a150;
+  --green-deep: #0b7a3d;
+  --green-ink: #0e3a22;
+  --ink: #12201a;
+  --ink-2: #5c6b62;
+  --muted: #93a098;
+  --bg: #f4f7ee;
+  --card: #ffffff;
+  --line: #e8eee1;
+  --r-lg: 26px;
+  --r-md: 18px;
+  --r-sm: 12px;
+  --shadow: 0 16px 40px -22px rgba(16, 40, 20, 0.35);
+  --shadow-sm: 0 6px 18px -10px rgba(16, 40, 20, 0.3);
+  --font: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", "Microsoft YaHei",
+    sans-serif;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body { margin: 0; height: 100%; }
+
+body {
+  font-family: var(--font);
+  color: var(--ink);
+  background: #e9eee1;
+  background-image:
+    radial-gradient(1000px 600px at 12% 0%, #f6fbe9 0%, transparent 60%),
+    radial-gradient(900px 700px at 88% 100%, #dcecc9 0%, transparent 55%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100dvh;
+  overflow: hidden;
+}
+
+/* ---------- 手机外壳 ---------- */
+.app {
+  position: relative;
+  width: min(430px, 100vw);
+  height: min(920px, 100dvh);
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 34px;
+  box-shadow:
+    0 0 0 1px rgba(18, 32, 26, 0.06),
+    0 40px 90px -30px rgba(18, 40, 22, 0.45);
+}
+
+.screen {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0 20px 28px;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+}
+.screen::-webkit-scrollbar { display: none; }
+
+/* ---------- 通用元素 ---------- */
+.btn {
+  font: inherit;
+  font-weight: 700;
+  border: 0;
+  border-radius: 999px;
+  padding: 14px 22px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform 0.15s ease, filter 0.2s ease, background 0.2s ease;
+  letter-spacing: -0.01em;
+}
+.btn:active { transform: scale(0.97); }
+.btn--lime { background: var(--lime); color: #16300c; }
+.btn--green { background: var(--green); color: #fff; }
+.btn--dark { background: var(--ink); color: #fff; }
+.btn--ghost {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1.5px var(--line);
+}
+.btn--block { width: 100%; }
+.btn[disabled] { opacity: 0.45; pointer-events: none; }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--lime-soft);
+  color: #3b5a12;
+}
+.chip--dark { background: rgba(255, 255, 255, 0.14); color: #fff; }
+.chip--line { background: #fff; box-shadow: inset 0 0 0 1.5px var(--line); color: var(--ink-2); }
+
+.sec-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 26px 2px 12px;
+}
+.sec-head h2 {
+  font-size: 16px;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+.sec-head span { font-size: 12px; color: var(--muted); font-weight: 600; }
+
+.card {
+  background: var(--card);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow);
+}
+
+.num { font-variant-numeric: tabular-nums; }
+
+/* ---------- 顶部 ---------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px 10px;
+}
+.topbar__date {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.brand__mark {
+  width: 26px;
+  height: 26px;
+  border-radius: 9px;
+  background: var(--ink);
+  color: var(--lime);
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1;
+}
+.streak {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #fff;
+  border-radius: 999px;
+  padding: 6px 11px 6px 8px;
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: var(--shadow-sm);
+}
+
+/* ---------- 首页 Hero ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  margin-top: 6px;
+  border-radius: 28px;
+  padding: 22px;
+  background: var(--ink);
+  color: #fff;
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  box-shadow: 0 24px 50px -26px rgba(18, 40, 22, 0.9);
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  right: -90px;
+  top: -110px;
+  background: radial-gradient(circle, rgba(156, 204, 60, 0.5), transparent 65%);
+  filter: blur(6px);
+}
+.hero__text { position: relative; flex: 1; min-width: 0; }
+.hero__kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--lime);
+  margin-bottom: 8px;
+}
+.hero__title {
+  font-size: 25px;
+  line-height: 1.15;
+  margin: 0 0 8px;
+  letter-spacing: -0.045em;
+  font-weight: 900;
+}
+.hero__title em { font-style: normal; color: var(--lime); }
+.hero__sub {
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.62);
+  margin: 0 0 16px;
+  line-height: 1.5;
+}
+.hero .btn { padding: 12px 18px; font-size: 13.5px; }
+
+/* 迷你封面（呼应教材封面） */
+.cover {
+  position: relative;
+  width: 106px;
+  height: 140px;
+  flex: none;
+  border-radius: 10px;
+  background: #fff;
+  overflow: hidden;
+  transform: rotate(3deg);
+  box-shadow: 0 14px 26px -10px rgba(0, 0, 0, 0.55);
+}
+.cover__t {
+  position: absolute;
+  top: 14px;
+  left: 12px;
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: -0.09em;
+}
+.cover__t i { font-style: normal; display: block; }
+.cover__t .l1 { color: #a6cf53; }
+.cover__t .l2 { color: #2fb04a; }
+.cover__plus {
+  position: absolute;
+  right: 11px;
+  top: 34px;
+  font-size: 14px;
+  font-weight: 900;
+  color: #3c4a3c;
+  line-height: 1;
+}
+.cover__hill {
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  bottom: -12%;
+  height: 42%;
+  background: linear-gradient(180deg, #b6da64, #86c040);
+  border-radius: 50% 50% 0 0 / 80% 80% 0 0;
+}
+.cover__badge {
+  position: absolute;
+  left: 9px;
+  bottom: 14px;
+  width: 38px;
+  height: 28px;
+  background: #232a25;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+  border-radius: 999px 999px 6px 6px;
+  letter-spacing: -0.02em;
+}
+
+/* ---------- 数据小卡 ---------- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 14px;
+}
+.stat {
+  background: #fff;
+  border-radius: var(--r-md);
+  padding: 13px 12px;
+  box-shadow: var(--shadow-sm);
+}
+.stat__k { font-size: 11px; color: var(--muted); font-weight: 700; }
+.stat__v {
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  margin-top: 3px;
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+}
+.stat__v small { font-size: 11px; font-weight: 700; color: var(--muted); margin-left: 2px; }
+
+/* ---------- 每日一句 ---------- */
+.daily {
+  margin-top: 12px;
+  border-radius: var(--r-md);
+  padding: 14px 16px;
+  background: linear-gradient(120deg, #f2f9e4, #ffffff 70%);
+  box-shadow: inset 0 0 0 1.5px var(--line);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.daily__ko { font-size: 14px; font-weight: 800; letter-spacing: -0.02em; }
+.daily__cn { font-size: 11.5px; color: var(--ink-2); margin-top: 2px; }
+.daily__spk {
+  margin-left: auto;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 50%;
+  border: 0;
+  background: #fff;
+  color: var(--green);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+}
+.daily__spk:active { transform: scale(0.92); }
+
+/* ---------- 课程卡 ---------- */
+.lesson {
+  position: relative;
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  background: #fff;
+  border-radius: var(--r-lg);
+  padding: 18px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.18s ease;
+}
+.lesson:active { transform: scale(0.985); }
+.lesson__no {
+  position: absolute;
+  right: 16px;
+  top: 4px;
+  font-size: 64px;
+  font-weight: 900;
+  letter-spacing: -0.06em;
+  color: #f2f6ec;
+  line-height: 1;
+  pointer-events: none;
+}
+.lesson__row { display: flex; align-items: center; gap: 10px; }
+.lesson__title {
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  margin: 0;
+  position: relative;
+}
+.lesson__title span {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--green);
+  margin-left: 7px;
+  letter-spacing: 0;
+}
+.lesson__desc {
+  position: relative;
+  font-size: 12px;
+  color: var(--ink-2);
+  line-height: 1.55;
+  margin: 8px 0 14px;
+  max-width: 82%;
+}
+.lesson__meta {
+  position: relative;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.lesson__meta span {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-2);
+  background: #f6f8f2;
+  border-radius: 8px;
+  padding: 5px 9px;
+}
+.bar {
+  position: relative;
+  height: 6px;
+  border-radius: 99px;
+  background: #eef2e7;
+  overflow: hidden;
+}
+.bar > i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--lime), var(--green));
+  transition: width 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.lesson__prog {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+/* ---------- 页面头 ---------- */
+.page-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 0 4px;
+}
+.icon-btn {
+  width: 38px;
+  height: 38px;
+  flex: none;
+  border-radius: 50%;
+  border: 0;
+  background: #fff;
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+}
+.icon-btn:active { transform: scale(0.92); }
+.page-head h1 {
+  font-size: 19px;
+  margin: 0;
+  letter-spacing: -0.035em;
+  font-weight: 900;
+}
+.page-head p { margin: 2px 0 0; font-size: 11.5px; color: var(--muted); font-weight: 600; }
+
+/* ---------- 课程详情 ---------- */
+.ldetail {
+  margin-top: 14px;
+  border-radius: var(--r-lg);
+  padding: 20px;
+  background: linear-gradient(140deg, #14301f, #1c3f28 60%, #24512f);
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+.ldetail::after {
+  content: "";
+  position: absolute;
+  right: -40px;
+  bottom: -60px;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(156, 204, 60, 0.35), transparent 70%);
+}
+.ldetail__no { font-size: 12px; font-weight: 800; color: var(--lime); letter-spacing: 0.1em; }
+.ldetail__t { font-size: 30px; font-weight: 900; letter-spacing: -0.05em; margin: 6px 0 4px; }
+.ldetail__t span { font-size: 14px; font-weight: 700; color: rgba(255, 255, 255, 0.6); margin-left: 8px; letter-spacing: 0; }
+.ldetail__d { font-size: 12px; color: rgba(255, 255, 255, 0.62); line-height: 1.6; max-width: 90%; }
+
+.action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.action {
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+  text-align: left;
+  background: #fff;
+  border-radius: var(--r-md);
+  padding: 15px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.action:active { transform: scale(0.98); }
+.action--wide { grid-column: 1 / -1; }
+.action__ico {
+  width: 32px;
+  height: 32px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: var(--lime-soft);
+  color: #40691a;
+  margin-bottom: 3px;
+}
+.action__t { font-size: 13.5px; font-weight: 800; letter-spacing: -0.02em; }
+.action__s { font-size: 11px; color: var(--muted); font-weight: 600; }
+.action--dark { background: var(--ink); color: #fff; }
+.action--dark .action__s { color: rgba(255, 255, 255, 0.55); }
+.action--dark .action__ico { background: rgba(156, 204, 60, 0.18); color: var(--lime); }
+
+/* ---------- 列表 ---------- */
+.list { display: flex; flex-direction: column; gap: 8px; }
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: #fff;
+  border-radius: 16px;
+  padding: 13px 15px;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+}
+.row:active { transform: scale(0.988); }
+.row__ko { display: block; font-size: 14.5px; font-weight: 800; letter-spacing: -0.02em; }
+.row__cn { display: block; font-size: 11.5px; color: var(--muted); font-weight: 600; margin-top: 3px; }
+.row__index {
+  width: 24px;
+  flex: none;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.row__arrow { margin-left: auto; color: #c8d3c2; flex: none; }
+.row__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--lime); flex: none; }
+.row__dot--off { background: #e3ead9; }
+
+/* ---------- 单词卡 ---------- */
+.flash-wrap { margin-top: 16px; perspective: 1400px; }
+.flash {
+  position: relative;
+  height: 392px;
+  transform-style: preserve-3d;
+  transition: transform 0.62s cubic-bezier(0.34, 1.2, 0.5, 1);
+}
+.flash.is-flipped { transform: rotateY(180deg); }
+.face {
+  position: absolute;
+  inset: 0;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  border-radius: 30px;
+  background: #fff;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 26px 50px -26px rgba(16, 40, 20, 0.5);
+  overflow: hidden;
+}
+.face--back {
+  transform: rotateY(180deg);
+  background: linear-gradient(160deg, #f8fcf0, #edf6df);
+}
+.face--front::before {
+  content: "";
+  position: absolute;
+  left: -60px;
+  bottom: -90px;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 45% 45%, #f1f8e3, rgba(241, 248, 227, 0) 72%);
+}
+.face > * { position: relative; }
+.face__top { display: flex; align-items: center; justify-content: space-between; }
+.pos {
+  font-size: 11px;
+  font-weight: 800;
+  color: #4a6b1d;
+  background: var(--lime-soft);
+  border-radius: 7px;
+  padding: 4px 8px;
+}
+.hint { font-size: 11px; color: var(--muted); font-weight: 700; display: flex; align-items: center; gap: 4px; }
+.face__mid { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.word-ko {
+  font-size: 42px;
+  font-weight: 900;
+  letter-spacing: -0.055em;
+  line-height: 1.15;
+  margin: 0;
+  word-break: keep-all;
+}
+.word-ro { font-size: 14px; color: var(--muted); font-weight: 600; margin-top: 8px; letter-spacing: 0.01em; }
+.word-cn {
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  margin: 0 0 4px;
+}
+.example {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.75);
+  box-shadow: inset 0 0 0 1.5px rgba(18, 161, 80, 0.1);
+}
+.example__ko { font-size: 14.5px; font-weight: 700; line-height: 1.5; letter-spacing: -0.02em; }
+.example__cn { font-size: 11.5px; color: var(--ink-2); margin-top: 5px; line-height: 1.5; }
+.face__bottom { display: flex; gap: 10px; margin-top: 14px; }
+.speak-btn {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 50%;
+  border: 0;
+  background: var(--ink);
+  color: var(--lime);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+.speak-btn.is-on { animation: pulse 0.6s ease; }
+.speak-btn.is-wait { animation: waitPulse 1s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+@keyframes waitPulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.55; transform: scale(0.96); } }
+
+.word-tools { display: flex; align-items: center; gap: 10px; margin-top: 18px; }
+.word-tools .btn { flex: 1; padding: 15px 12px; font-size: 13.5px; }
+.nav-btn {
+  width: 46px;
+  height: 46px;
+  flex: none;
+  border-radius: 50%;
+  border: 0;
+  background: #fff;
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+}
+.nav-btn:active { transform: scale(0.92); }
+
+.filter-row { display: flex; gap: 8px; margin-top: 14px; }
+.filter {
+  border: 0;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink-2);
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1.5px var(--line);
+  white-space: nowrap;
+}
+.filter.is-on { background: var(--ink); color: #fff; box-shadow: none; }
+
+.lesson-switch {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.lesson-switch::-webkit-scrollbar { display: none; }
+.lesson-switch .filter { flex: 0 0 auto; white-space: nowrap; text-align: center; }
+
+/* ---------- 语法 ---------- */
+.gcard {
+  width: 100%;
+  text-align: left;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  background: #fff;
+  border-radius: 20px;
+  padding: 16px 18px;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  display: block;
+  position: relative;
+  overflow: hidden;
+}
+.gcard:active { transform: scale(0.988); }
+.gcard__no {
+  font-size: 10px;
+  font-weight: 900;
+  color: var(--green);
+  letter-spacing: 0.1em;
+}
+.gcard__t { font-size: 18px; font-weight: 900; letter-spacing: -0.03em; margin: 4px 0 2px; }
+.gcard__s {
+  font-size: 11.5px;
+  color: var(--muted);
+  font-weight: 600;
+  line-height: 1.5;
+  padding-right: 26px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.gcard__go { position: absolute; right: 16px; bottom: 16px; color: #c8d3c2; }
+
+.grammar-hero {
+  margin-top: 14px;
+  border-radius: var(--r-lg);
+  padding: 22px;
+  background: #fff;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+.grammar-hero::after {
+  content: "";
+  position: absolute;
+  right: -30px;
+  top: -40px;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #eef7dd, transparent 70%);
+}
+.grammar-hero h2 {
+  font-size: 26px;
+  margin: 6px 0 6px;
+  letter-spacing: -0.045em;
+  font-weight: 900;
+}
+.grammar-hero .cn { font-size: 13px; color: var(--green); font-weight: 800; }
+.grammar-hero .form {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 13px;
+  font-weight: 800;
+  background: #f5f8ef;
+  border-radius: 10px;
+  padding: 8px 12px;
+  color: #33501c;
+}
+.grammar-hero p { font-size: 13px; line-height: 1.65; color: var(--ink-2); margin: 14px 0 0; }
+
+.block-title {
+  font-size: 12px;
+  font-weight: 900;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 22px 2px 10px;
+}
+.point-list { display: flex; flex-direction: column; gap: 8px; }
+.point {
+  display: flex;
+  gap: 10px;
+  background: #fff;
+  border-radius: 14px;
+  padding: 13px 15px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #33413a;
+  box-shadow: var(--shadow-sm);
+}
+.point b {
+  color: var(--green);
+  font-weight: 900;
+  flex: none;
+}
+.ex {
+  background: #fff;
+  border-radius: 16px;
+  padding: 15px 16px;
+  margin-bottom: 8px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.ex__body { flex: 1; }
+.ex__ko { font-size: 14.5px; font-weight: 700; line-height: 1.5; letter-spacing: -0.02em; }
+.ex__cn { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+.ex .speak-btn { width: 34px; height: 34px; }
+
+.tip {
+  display: flex;
+  gap: 10px;
+  background: #fff8e6;
+  border-radius: 16px;
+  padding: 14px 16px;
+  font-size: 12px;
+  line-height: 1.65;
+  color: #7a5a12;
+  box-shadow: inset 0 0 0 1.5px #f6e7bf;
+}
+
+/* ---------- 测验 ---------- */
+.quiz-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+.quiz-prog { flex: 1; }
+.quiz-prog__label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.qcard {
+  margin-top: 16px;
+  background: #fff;
+  border-radius: var(--r-lg);
+  padding: 22px;
+  box-shadow: var(--shadow);
+}
+.qtag { font-size: 10px; font-weight: 900; letter-spacing: 0.1em; color: var(--green); }
+.qtext {
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.5;
+  letter-spacing: -0.03em;
+  margin: 8px 0 2px;
+}
+.qtext--ko { font-size: 20px; }
+.qsub { font-size: 12px; color: var(--muted); margin-top: 6px; font-weight: 600; }
+
+.opts { display: flex; flex-direction: column; gap: 9px; margin-top: 16px; }
+.opt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  background: #fbfdf8;
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  padding: 14px 16px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+.opt:active { transform: scale(0.99); }
+.opt__k {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  border-radius: 8px;
+  background: #fff;
+  border: 1.5px solid var(--line);
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 900;
+  color: var(--muted);
+}
+.opt.is-right { background: #eaf8ec; border-color: var(--green); }
+.opt.is-right .opt__k { background: var(--green); border-color: var(--green); color: #fff; }
+.opt.is-wrong { background: #fdeeee; border-color: #e26a6a; }
+.opt.is-wrong .opt__k { background: #e26a6a; border-color: #e26a6a; color: #fff; }
+.opt.is-dim { opacity: 0.5; }
+
+.feedback {
+  margin-top: 14px;
+  border-radius: 16px;
+  padding: 14px 16px;
+  font-size: 12.5px;
+  line-height: 1.65;
+  background: #eef9ec;
+  color: #1d5c2d;
+  box-shadow: inset 0 0 0 1.5px #cdeccc;
+}
+.feedback--bad { background: #fdf0ee; color: #93382f; box-shadow: inset 0 0 0 1.5px #f6d5cd; }
+.feedback b { display: block; margin-bottom: 4px; font-size: 13px; }
+
+/* 测验入口 */
+.quiz-intro {
+  margin-top: 16px;
+  background: #fff;
+  border-radius: var(--r-lg);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+.quiz-intro__ico {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 14px;
+  border-radius: 22px;
+  background: var(--ink);
+  color: var(--lime);
+  display: grid;
+  place-items: center;
+}
+.quiz-intro h2 { font-size: 20px; margin: 0 0 6px; letter-spacing: -0.03em; }
+.quiz-intro p { font-size: 12.5px; color: var(--ink-2); line-height: 1.65; margin: 0 auto 18px; max-width: 270px; }
+.quiz-meta { display: flex; justify-content: center; gap: 18px; margin-bottom: 20px; }
+.quiz-meta div { text-align: center; }
+.quiz-meta b { display: block; font-size: 19px; letter-spacing: -0.04em; }
+.quiz-meta span { font-size: 10.5px; color: var(--muted); font-weight: 700; }
+
+.result { text-align: center; padding: 10px 0 0; }
+.result__ring {
+  --p: 0;
+  position: relative;
+  width: 148px;
+  height: 148px;
+  margin: 6px auto 18px;
+  border-radius: 50%;
+  background: conic-gradient(var(--green) calc(var(--p) * 1%), #eaf0e2 0);
+  display: grid;
+  place-items: center;
+  animation: pop 0.5s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+@keyframes pop { from { transform: scale(0.85); opacity: 0; } }
+.result__ring::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border-radius: 50%;
+  background: #fff;
+}
+.result__score {
+  position: relative;
+  font-size: 38px;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+}
+.result__score small { font-size: 12px; color: var(--muted); font-weight: 700; display: block; margin-top: 2px; letter-spacing: 0; }
+.result h2 { font-size: 21px; margin: 0 0 6px; letter-spacing: -0.03em; }
+.result p { font-size: 12.5px; color: var(--ink-2); margin: 0 0 22px; }
+
+/* ---------- 我的 ---------- */
+.me-head {
+  margin-top: 16px;
+  border-radius: var(--r-lg);
+  padding: 22px;
+  background: linear-gradient(150deg, #fbfdf5, #eef6e2);
+  box-shadow: inset 0 0 0 1.5px var(--line);
+}
+.me-head__row { display: flex; align-items: center; gap: 14px; }
+.avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 18px;
+  background: var(--ink);
+  color: var(--lime);
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  font-weight: 900;
+}
+.me-head h2 { font-size: 17px; margin: 0 0 3px; letter-spacing: -0.03em; }
+.me-head p { font-size: 11.5px; color: var(--muted); margin: 0; font-weight: 600; }
+
+.ring-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+.ring-card {
+  background: #fff;
+  border-radius: var(--r-md);
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ring {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  flex: none;
+  border-radius: 50%;
+  background: conic-gradient(var(--green) calc(var(--p) * 1%), #edf2e5 0);
+  display: grid;
+  place-items: center;
+}
+.ring::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  background: #fff;
+}
+.ring b {
+  position: relative;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+}
+.ring-card__t { font-size: 12.5px; font-weight: 800; }
+.ring-card__s { font-size: 10.5px; color: var(--muted); margin-top: 2px; font-weight: 600; }
+
+.danger {
+  width: 100%;
+  margin-top: 10px;
+  border: 0;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #b2453a;
+  background: #fff;
+  border-radius: 16px;
+  padding: 15px;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+}
+
+/* ---------- 发音设置 ---------- */
+.tts-card {
+  background: #fff;
+  border-radius: var(--r-md);
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+}
+.tts-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 800;
+}
+.seg {
+  display: flex;
+  background: #f3f6ee;
+  border-radius: 999px;
+  padding: 3px;
+  gap: 2px;
+}
+.seg__i {
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-2);
+  padding: 6px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.seg__i.is-on {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 2px 8px -4px rgba(0, 0, 0, 0.4);
+}
+.tts-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 13px;
+  font-size: 11.5px;
+  color: var(--ink-2);
+  font-weight: 600;
+  line-height: 1.5;
+}
+.tts-status svg { width: 15px; height: 15px; color: var(--green); }
+.tts-hint {
+  font-size: 10.5px;
+  color: var(--muted);
+  line-height: 1.65;
+  margin: 10px 0 0;
+}
+
+/* ---------- 提示条 ---------- */
+.toast {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 88px;
+  background: rgba(20, 32, 26, 0.95);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.55;
+  padding: 12px 16px;
+  border-radius: 14px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  pointer-events: none;
+  z-index: 50;
+  text-align: center;
+}
+.toast.is-show { opacity: 1; transform: translateY(0); }
+
+/* ---------- 底部导航 ---------- */
+.tabbar {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: center;
+  padding: 8px 8px 10px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  border-top: 1px solid rgba(18, 32, 26, 0.06);
+}
+.tab {
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 6px 0 2px;
+  color: #9aa79f;
+  transition: color 0.18s ease;
+}
+.tab span { font-size: 10px; font-weight: 800; letter-spacing: -0.01em; }
+.tab svg { width: 22px; height: 22px; }
+.tab.is-on { color: var(--green-deep); }
+.tab.is-on svg { filter: drop-shadow(0 4px 8px rgba(18, 161, 80, 0.35)); }
+
+/* ---------- 空状态 ---------- */
+.empty {
+  text-align: center;
+  padding: 60px 20px;
+}
+.empty__ico {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 16px;
+  border-radius: 24px;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  color: var(--lime);
+  box-shadow: var(--shadow-sm);
+}
+.empty h3 { font-size: 16px; margin: 0 0 6px; }
+.empty p { font-size: 12px; color: var(--muted); margin: 0 0 20px; line-height: 1.6; }
+
+/* ---------- 图标尺寸 ---------- */
+svg { display: block; flex: none; }
+.icon-btn svg { width: 19px; height: 19px; }
+.btn svg { width: 15px; height: 15px; }
+.speak-btn svg { width: 20px; height: 20px; }
+.tab svg { width: 22px; height: 22px; }
+.gcard__go svg, .row__arrow svg { width: 16px; height: 16px; }
+.row__index svg { width: 18px; height: 18px; }
+.streak svg { width: 13px; height: 13px; stroke-width: 2; }
+.daily__spk svg { width: 16px; height: 16px; }
+.quiz-intro__ico svg { width: 30px; height: 30px; }
+.empty__ico svg { width: 30px; height: 30px; }
+.tip svg { width: 16px; height: 16px; margin-top: 1px; }
+.action__ico svg { width: 18px; height: 18px; }
+.qcard .speak-btn svg { width: 28px; height: 28px; }
+
+.fade-in { animation: fadeIn 0.32s ease both; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } }
+
+/* ---------- 不好记专区入口 ---------- */
+.review-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+  padding: 13px 16px;
+  border: 0;
+  border-radius: var(--r-md);
+  background: linear-gradient(100deg, #f1f8e2, #e3f2d3);
+  box-shadow: var(--shadow-sm);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  color: var(--ink);
+  transition: transform 0.16s ease;
+}
+.review-bar:active { transform: scale(0.99); }
+.review-bar__ico {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--green);
+}
+.review-bar__ico svg { width: 18px; height: 18px; }
+.review-bar__t { display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0; }
+.review-bar__t b { font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; }
+.review-bar__t i { font-style: normal; font-size: 11.5px; font-weight: 600; color: var(--ink-2); }
+.review-bar__go { width: 18px; height: 18px; color: var(--muted); flex: 0 0 auto; }
+.review-bar__go svg { width: 100%; height: 100%; }
+
+/* ---------- 备份代码框 ---------- */
+.code-box {
+  width: 100%;
+  min-height: 92px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: #fff;
+  font: 500 12px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: var(--ink);
+  resize: vertical;
+  word-break: break-all;
+  box-shadow: var(--shadow-sm);
+}
+.code-box:focus { outline: 2px solid var(--lime-soft); }
+
+@media (max-width: 480px) {
+  body { display: block; background: var(--bg); }
+  .app { width: 100vw; height: 100dvh; border-radius: 0; box-shadow: none; }
+  .screen { padding: 0 16px calc(20px + env(safe-area-inset-bottom)); }
+  .tabbar { padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
+  .hero__title { font-size: 22px; }
+  .word-ko { font-size: 36px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
+
+</style>
+</head>
+<body>
+  <div class="app">
+    <main class="screen" id="screen"></main>
+    <nav class="tabbar" id="tabbar"></nav>
+  </div>
+  <script>
+/* ============================================================
+   서울대 한국어+ 2A · 全册单词（1–9과，398 词）
+   单词：韩语 / 中文 / 英文；罗马音和例句仅第 1 课有（旧数据留存）
+   ============================================================ */
+
+const BOOK = {
+  title: "서울대 한국어+ 2A",
+  en: "Seoul National University Korean+ 2A",
+  publisher: "서울대학교 언어교육원",
+  press: "서울대학교출판문화원"
+};
+
+const LESSONS = [
+  /* ========================= 1과 ========================= */
+  {
+    id: 1,
+    no: "1과",
+    title: "소개",
+    cn: "介绍",
+    en: "Introductions",
+    desc: "自我介绍与介绍家乡：姓名、国籍、来访目的，方向、城市与景点。",
+    words: [
+      { ko: "성명", ro: "seongmyeong", cn: "姓名", en: "full name", pos: "명사", ex: "여기에 성명을 써 주세요.", exCn: "请在这里填写姓名。" },
+      { ko: "국적", ro: "gukjeok", cn: "国籍", en: "nationality", pos: "명사", ex: "국적이 어디예요?", exCn: "你的国籍是哪里？" },
+      { ko: "생년월일", ro: "saengnyeonworil", cn: "出生年月日", en: "date of birth", pos: "명사", ex: "생년월일을 적어 주세요.", exCn: "请填写出生年月日。" },
+      { ko: "성별", ro: "seongbyeol", cn: "性别", en: "gender", pos: "명사", ex: "성별을 선택해 주세요.", exCn: "请选择性别。" },
+      { ko: "연락처", ro: "yeollakcheo", cn: "联系方式", en: "contact information", pos: "명사", ex: "연락처를 알려 주세요.", exCn: "请告诉我联系方式。" },
+      { ko: "이메일", ro: "imeil", cn: "电子邮件", en: "email", pos: "명사", ex: "이메일로 보내 주세요.", exCn: "请用电子邮件发给我。" },
+      { ko: "목적", ro: "mokjeok", cn: "目的", en: "purpose", pos: "명사", ex: "한국에 온 목적이 뭐예요?", exCn: "你来韩国的目的是什么？" },
+      { ko: "입학하다", ro: "iphakhada", cn: "入学", en: "to be admitted to school", pos: "동사", ex: "내년에 대학교에 입학하려고 해요.", exCn: "我打算明年上大学。" },
+      { ko: "취직하다", ro: "chwijikhada", cn: "就业", en: "to get a job", pos: "동사", ex: "졸업하고 회사에 취직했어요.", exCn: "毕业后进了公司。" },
+      { ko: "사업하다", ro: "saeophada", cn: "做生意", en: "to do business", pos: "동사", ex: "부산에서 사업을 하고 있어요.", exCn: "我在釜山做生意。" },
+      { ko: "취미", ro: "chwimi", cn: "爱好", en: "hobby", pos: "명사", ex: "제 취미는 음악 듣기예요.", exCn: "我的爱好是听音乐。" },
+      { ko: "부르다", ro: "bureuda", cn: "叫", en: "to call", pos: "동사", ex: "제 이름을 불러 주세요.", exCn: "请叫我的名字。" },
+      { ko: "한국학", ro: "hangukhak", cn: "韩国学", en: "Korean Studies", pos: "명사", ex: "대학원에서 한국학을 공부해요.", exCn: "我在研究生院学习韩国学。" },
+      { ko: "뵙다", ro: "boepda", cn: "拜见", en: "to meet / see (humble expression)", pos: "동사", ex: "처음 뵙겠습니다.", exCn: "初次拜见您。" },
+      { ko: "동쪽", ro: "dongjjok", cn: "东", en: "east", pos: "명사", ex: "해가 동쪽에서 떠요.", exCn: "太阳从东边升起。" },
+      { ko: "서쪽", ro: "seojjok", cn: "西", en: "west", pos: "명사", ex: "서쪽 하늘이 빨개요.", exCn: "西边的天空是红的。" },
+      { ko: "남쪽", ro: "namjjok", cn: "南", en: "south", pos: "명사", ex: "제주도는 한국의 남쪽에 있어요.", exCn: "济州岛在韩国的南边。" },
+      { ko: "북쪽", ro: "bukjjok", cn: "北", en: "north", pos: "명사", ex: "북쪽은 날씨가 아주 추워요.", exCn: "北边天气非常冷。" },
+      { ko: "강", ro: "gang", cn: "江", en: "river", pos: "명사", ex: "한강에서 산책을 해요.", exCn: "在汉江边散步。" },
+      { ko: "호수", ro: "hosu", cn: "湖", en: "lake", pos: "명사", ex: "호수 근처에 호텔이 있어요.", exCn: "湖附近有酒店。" },
+      { ko: "도시", ro: "dosi", cn: "城市", en: "city", pos: "명사", ex: "서울은 아주 큰 도시예요.", exCn: "首尔是非常大的城市。" },
+      { ko: "시골", ro: "sigol", cn: "农村", en: "countryside", pos: "명사", ex: "할머니는 시골에 사세요.", exCn: "奶奶住在乡下。" },
+      { ko: "섬", ro: "seom", cn: "岛", en: "island", pos: "명사", ex: "남이섬은 아름다운 섬이에요.", exCn: "南怡岛是座美丽的岛。" },
+      { ko: "아주", ro: "aju", cn: "很", en: "very", pos: "부사", ex: "오늘은 아주 바빠요.", exCn: "今天非常忙。" },
+      { ko: "별로", ro: "byeollo", cn: "不太", en: "not many / much", pos: "부사", ex: "이 음식은 별로 안 매워요.", exCn: "这个菜不太辣。" },
+      { ko: "전혀", ro: "jeonhyeo", cn: "并非", en: "not at all", pos: "부사", ex: "저는 전혀 몰랐어요.", exCn: "我完全不知道。" },
+      { ko: "벚꽃", ro: "beotkkot", cn: "樱花", en: "cherry blossom(s)", pos: "명사", ex: "봄에 벚꽃이 아주 예뻐요.", exCn: "春天樱花非常漂亮。" },
+      { ko: "남이섬", ro: "namiseom", cn: "南怡岛", en: "Namiseom Island", pos: "명사", ex: "주말에 남이섬에 갔어요.", exCn: "周末去了南怡岛。" },
+      { ko: "소개하다", ro: "sogaehada", cn: "介绍", en: "to introduce", pos: "동사", ex: "제 친구를 소개하겠습니다.", exCn: "我来介绍一下我的朋友。" },
+      { ko: "파리", ro: "pari", cn: "巴黎", en: "Paris", pos: "명사", ex: "파리에 가 봤어요?", exCn: "你去过巴黎吗？" },
+      { ko: "에펠 탑", ro: "epeltap", cn: "埃菲尔铁塔", en: "Eiffel Tower", pos: "명사", ex: "에펠 탑은 파리에 있어요.", exCn: "埃菲尔铁塔在巴黎。" },
+      { ko: "위치", ro: "wichi", cn: "位置", en: "location", pos: "명사", ex: "지도에서 위치를 찾아보세요.", exCn: "请在地图上找一下位置。" },
+      { ko: "방법", ro: "bangbeop", cn: "方法", en: "way", pos: "명사", ex: "한국어를 배우는 좋은 방법이 뭐예요?", exCn: "学韩语的好方法是什么？" },
+      { ko: "동물", ro: "dongmul", cn: "动物", en: "animal", pos: "명사", ex: "저는 동물을 좋아해요.", exCn: "我喜欢动物。" },
+      { ko: "에 대해서", ro: "e daehaeseo", cn: "关于", en: "about", pos: "표현", ex: "한국 문화에 대해서 공부해요.", exCn: "我学习韩国文化。" }
+    ],
+    grammar: [
+      {
+        id: "g1-1",
+        title: "N(이)라고 하다",
+        cn: "正式自我介绍",
+        form: "명사 + (이)라고 하다",
+        summary: "正式场合介绍自己的名字，或者介绍人或事物的名字时使用，“我叫……”／“这个叫……”。",
+        points: [
+          "名词有收音时加 -이라고 하다，没有收音时加 -라고 하다：닉 → 닉이라고 하다 / 아이아 → 아이아라고 하다。",
+          "介绍人以外的事物也用：이건 김치라고 합니다。",
+          "比 저는 다니엘입니다 更客气，正式见面时常用 -라고 합니다。"
+        ],
+        examples: [
+          { ko: "저는 다니엘이라고 합니다.", cn: "我叫丹尼尔。" },
+          { ko: "저는 닉이라고 합니다.", cn: "我叫尼克。" },
+          { ko: "이건 김치라고 합니다. 한국의 전통 음식입니다.", cn: "这个叫泡菜，是韩国的传统食物。" }
+        ],
+        tip: "有收音才加 이：다니엘이라고 합니다 ○ / 다니엘라고 합니다 ×；没有收音就直接加 -라고 합니다。",
+        quizzes: [
+          { q: "맞는 문장을 고르세요.", options: ["저는 다니엘이라고 합니다.", "저는 다니엘라고 합니다.", "저는 다니엘어라고 합니다.", "저는 다니엘은라고 합니다."], answer: "저는 다니엘이라고 합니다.", why: "다니엘 有收音(ㄹ) → -이라고 하다。" },
+          { q: "‘아이아’를 맞게 소개한 것은?", options: ["저는 아이아라고 합니다.", "저는 아이아이라고 합니다.", "저는 아이아은라고 합니다.", "저는 아이아을라고 합니다."], answer: "저는 아이아라고 합니다.", why: "아이아 没有收音 → -라고 하다。" },
+          { q: "“이건 김치라고 합니다.” 的意思是？", options: ["这个叫泡菜。", "这个不是泡菜。", "我要吃泡菜。", "这个泡菜很好吃。"], answer: "这个叫泡菜。", why: "事物名字 + (이)라고 하다 = 叫做……。" }
+        ]
+      },
+      {
+        id: "g1-2",
+        title: "V-(으)려고",
+        cn: "目的 · 意图",
+        form: "동사 + -(으)려고",
+        summary: "接在动词后面，表示后面那个动作的目的或意图，“为了……”“打算……”。",
+        points: [
+          "有收音 → -으려고，没有收音 → -려고：먹다 → 먹으려고 / 가다 → 가려고。",
+          "词干以 ㄹ 收尾时用 -려고：살다 → 살려고, 만들다 → 만들려고。",
+          "后面不能接命令句（-(으)세요）和劝诱句（-(으)ㅂ시다）。"
+        ],
+        examples: [
+          { ko: "한국 회사에 취직하려고 배워요.", cn: "为了进韩国公司而学习。" },
+          { ko: "점심을 먹으려고 학생 식당에 갔어요.", cn: "为了吃午饭去了学生食堂。" },
+          { ko: "여권을 만들려고 사진을 찍었어요.", cn: "为了办护照去拍了照片。" }
+        ],
+        tip: "-(으)려고 只说目的，后面接“做”；带移动动词（가다/오다/다니다）时也可以换成 -(으)러。",
+        quizzes: [
+          { q: "한국 회사에 ___ 배워요.", options: ["취직하려고", "취직하으려고", "취직할려고", "취직하러고"], answer: "취직하려고", why: "취직하- 没有收音 → -려고。" },
+          { q: "점심을 ___ 학생 식당에 갔어요.", options: ["먹으려고", "먹려고", "먹고려고", "먹어려고"], answer: "먹으려고", why: "먹- 有收音 → -으려고。" },
+          { q: "“여권을 만들려고 사진을 찍었어요.” 的意思是？", options: ["为了办护照拍了照片。", "办完护照后拍了照片。", "拍了照片所以办了护照。", "护照和照片都做好了。"], answer: "为了办护照拍了照片。", why: "만들다(ㄹ收音) → 만들려고，表示目的。" }
+        ]
+      },
+      {
+        id: "g1-3",
+        title: "N인데",
+        cn: "说明 · 背景",
+        form: "명사 + 인데",
+        summary: "接在名词后面，介绍某个事实，或为后面的话补充背景，“……是……的，……”。",
+        points: [
+          "名词后面直接加 -인데：제주도인데 / 세종대왕인데。",
+          "비격식 상황에서 받침이 없으면 ‘-ㄴ데’로 줄일 수 있지만，격식적인 자리에서는 ‘인데’가 좋습니다。",
+          "后面常跟解释、评价、请求等内容。"
+        ],
+        examples: [
+          { ko: "여기는 제주도인데 아주 아름답고 큰 섬이에요.", cn: "这里是济州岛，是个非常美丽的大岛。" },
+          { ko: "이분은 세종대왕인데 한글을 만드셨습니다.", cn: "这位是世宗大王，创造了韩文。" },
+          { ko: "김밥인데 정말 싸고 맛있어요.", cn: "是紫菜包饭，又便宜又好吃。" }
+        ],
+        tip: "‘인데’ 不是‘但是’。它先把事实摆出来，再往下说；中文常译成“是……的，……”。",
+        quizzes: [
+          { q: "여기는 제주도___ 아주 아름다워요.", options: ["인데", "은데", "는데", "이인데"], answer: "인데", why: "명사 + 인데：제주도 + 인데 → 제주도인데。" },
+          { q: "이분은 세종대왕___ 한글을 만드셨습니다.", options: ["인데", "은데", "는데", "이인데"], answer: "인데", why: "有收音也照样用 -인데：세종대왕인데。" },
+          { q: "“김밥인데 정말 싸고 맛있어요.” 的意思是？", options: ["是紫菜包饭，又便宜又好吃。", "紫菜包饭很贵。", "我做了紫菜包饭。", "紫菜包饭不好吃。"], answer: "是紫菜包饭，又便宜又好吃。", why: "김밥인데 = 是紫菜包饭（说明是什么），后面再接评价。" }
+        ]
+      },
+      {
+        id: "g1-4",
+        title: "V/Adj-지 않다",
+        cn: "否定",
+        form: "동사·형용사 + -지 않다",
+        summary: "接在动词、形容词后面表示否定或相反的意思，“不……”。",
+        points: [
+          "词干 + -지 않다，不受收音影响：먹다 → 먹지 않다 / 크다 → 크지 않다。",
+          "‘못’ + 동사 可以换成 -지 못하다：못 먹습니다 = 먹지 못합니다。",
+          "-지 않다 是“不做”，-지 못하다 是“不能做”。"
+        ],
+        examples: [
+          { ko: "저는 고기를 먹지 않아요.", cn: "我不吃肉。" },
+          { ko: "우리 집은 크지 않지만 편하고 좋습니다.", cn: "我家不大，但很舒服。" },
+          { ko: "오늘은 시간이 없어서 먹지 않았어요.", cn: "今天没时间，所以没吃。" },
+          { ko: "저는 매운 음식을 먹지 못합니다.", cn: "我不能吃辣的东西。" }
+        ],
+        tip: "‘못’ 放在动词前面：못 먹습니다 → 也可以说 먹지 못합니다。两种都是“吃不了”。",
+        quizzes: [
+          { q: "저는 고기를 ___.", options: ["먹지 않아요", "먹지 않어요", "먹으지 않아요", "먹은지 않아요"], answer: "먹지 않아요", why: "먹- + -지 않다 → 먹지 않아요。" },
+          { q: "우리 집은 ___ 편하고 좋습니다.", options: ["크지 않지만", "크지 않어지만", "큰지 않지만", "크은지 않지만"], answer: "크지 않지만", why: "크- + -지 않다 → 크지 않다（形容词也照样接）。" },
+          { q: "“저는 매운 음식을 먹지 못합니다.” 和哪句意思一样？", options: ["저는 매운 음식을 못 먹습니다.", "저는 매운 음식을 먹지 않습니다.", "저는 매운 음식을 좋아합니다.", "저는 매운 음식을 잘 먹습니다."], answer: "저는 매운 음식을 못 먹습니다.", why: "‘못’ + 동사 = -지 못하다，都是“不能吃”。" }
+        ]
+      }
+    ]
+  },
+
+  /* ========================= 2과 ========================= */
+  {
+    id: 2,
+    no: "2과",
+    title: "취미",
+    cn: "爱好",
+    en: "Hobby",
+    desc: "聊爱好：看电影、听音乐、运动、旅行，以及为什么喜欢。",
+    words: [
+      { ko: "독서", cn: "阅读", en: "reading" },
+      { ko: "외국어 공부", cn: "学习外语", en: "studying / learning a foreign language" },
+      { ko: "영화 감상", cn: "看电影", en: "watching movies" },
+      { ko: "음악 감상", cn: "听音乐", en: "listening to music" },
+      { ko: "낚시", cn: "钓鱼", en: "fishing" },
+      { ko: "조깅", cn: "慢跑", en: "jogging" },
+      { ko: "스쿠버 다이빙", cn: "水肺潜水", en: "scuba diving" },
+      { ko: "웹툰을 보다", cn: "看网络漫画", en: "to read webcomics" },
+      { ko: "인형을 모으다", cn: "收集娃娃", en: "to collect dolls" },
+      { ko: "인터넷 쇼핑을 하다", cn: "网上购物", en: "to do online shopping" },
+      { ko: "동영상을 만들다", cn: "制作视频", en: "to create videos" },
+      { ko: "에스엔에스(SNS)를 하다", cn: "上社交媒体", en: "to do social media" },
+      { ko: "시간이 나다", cn: "有空", en: "to have free time" },
+      { ko: "다음", cn: "下次", en: "next time" },
+      { ko: "컵", cn: "杯子", en: "cup" },
+      { ko: "동호회", cn: "同好会", en: "club" },
+      { ko: "회원", cn: "会员", en: "member" },
+      { ko: "모집하다", cn: "招募", en: "to recruit" },
+      { ko: "신청하다", cn: "申请", en: "to apply" },
+      { ko: "가입하다", cn: "加入", en: "to join" },
+      { ko: "모임을 하다", cn: "聚会", en: "to have a gathering" },
+      { ko: "회비를 내다", cn: "交会费", en: "to pay membership fees" },
+      { ko: "매일", cn: "每天", en: "every day" },
+      { ko: "매주", cn: "每周", en: "every week" },
+      { ko: "매달", cn: "每月", en: "every month" },
+      { ko: "매년", cn: "每年", en: "every year" },
+      { ko: "볼링", cn: "保龄球", en: "bowling" },
+      { ko: "연락하다", cn: "联系", en: "to contact" },
+      { ko: "찾다", cn: "找", en: "to find" },
+      { ko: "맛집", cn: "美食店", en: "must-eat place" },
+      { ko: "블로그", cn: "博客", en: "blog" },
+      { ko: "새롭다", cn: "新", en: "to be new" },
+      { ko: "홈페이지", cn: "主页", en: "homepage" },
+      { ko: "문자", cn: "短信", en: "text" },
+      { ko: "알리다", cn: "通知", en: "to inform" },
+      { ko: "정보", cn: "信息", en: "information" },
+      { ko: "문의", cn: "咨询", en: "inquiry" },
+      { ko: "활동", cn: "活动", en: "activity" }
+    ],
+    grammar: [
+      {
+        id: "g2-1",
+        title: "V-는 것",
+        cn: "把动词变名词",
+        form: "동사 + -는 것",
+        summary: "接在动词后面，把动作变成一个名词，相当于「……这件事」。口语里 것 常缩成 거 / 걸 / 게 / 건。",
+        points: [
+          "动词词干 + -는 것，不受有没有收音影响：먹다 → 먹는 것，가다 → 가는 것。",
+          "口语缩写：것 → 거，것을 → 걸，것이 → 게，것은 → 건。",
+          "「ㄹ」收音要脱落：만들다 → 만드는 것。"
+        ],
+        examples: [
+          { ko: "저는 그림 그리는 것을 좋아해요.", cn: "我喜欢画画。" },
+          { ko: "가: 취미가 뭐예요? 나: 낚시하는 것이 재미있어요.", cn: "你爱好是什么？钓鱼挺有意思的。" },
+          { ko: "영화를 보는 게 재미있어요.", cn: "看电影很有意思。" }
+        ],
+        tip: "「것이」说快了就是「게」：보는 것이 → 보는 게。写作时两种都行，口语里几乎都用缩写。",
+        quizzes: [
+          { q: "맞는 문장을 고르세요.", options: ["저는 그림 그리는 것을 좋아해요.", "저는 그림 그린 것을 좋아해요.", "저는 그림 그릴 것을 좋아해요.", "저는 그림 그리 것을 좋아해요."], answer: "저는 그림 그리는 것을 좋아해요.", why: "동사 + -는 것：그리- + -는 것 → 그리는 것。" },
+          { q: "저는 인형을 ___ 취미예요.", options: ["만드는 것이", "만든 것이", "만들 것이", "만들는 것이"], answer: "만드는 것이", why: "ㄹ 收音脱落：만들다 → 만드는 것。" },
+          { q: "“낚시하는 것이 재미있어요.” 的意思是？", options: ["钓鱼挺有意思的。", "钓鱼没意思。", "我想去钓鱼。", "钓鱼很难。"], answer: "钓鱼挺有意思的。", why: "-는 것이 재미있다 = 做某事有意思。" }
+        ]
+      },
+      {
+        id: "g2-2",
+        title: "V-(으)ㄹ 줄 알다/모르다",
+        cn: "会不会做",
+        form: "동사 + -(으)ㄹ 줄 알다 / 모르다",
+        summary: "表示知不知道怎么做某件事，也就是「会不会」。否定用 -ㄹ 줄 모르다。",
+        points: [
+          "有收音 → -을 줄 알다，没有收音 → -ㄹ 줄 알다：먹다 → 먹을 줄 알다，농구하다 → 농구할 줄 알다。",
+          "「ㄹ」收音脱落：만들다 → 만들 줄 알다。",
+          "-ㄹ 줄 알다 问的是「知不知道方法」，-ㄹ 수 있다 问的是「能不能做到」。"
+        ],
+        examples: [
+          { ko: "저는 한글을 읽을 줄 알아요.", cn: "我会读韩文。" },
+          { ko: "저는 테니스를 칠 줄 알아요.", cn: "我会打网球。" },
+          { ko: "가: 김밥을 만들 줄 알아요? 나: 아니요. 만들 줄 몰라요.", cn: "你会做紫菜包饭吗？不会。" }
+        ],
+        tip: "「수영할 줄 알아요」是知道怎么游；「주말에 올 수 있어요?」问的是能不能来，不能用 줄。",
+        quizzes: [
+          { q: "먹다 + -(으)ㄹ 줄 알다 는?", options: ["먹을 줄 알다", "먹를 줄 알다", "먹은 줄 알다", "먹는 줄 알다"], answer: "먹을 줄 알다", why: "먹- 有收音 → -을 줄 알다。" },
+          { q: "가: 김밥을 ___? 나: 아니요. 몰라요.", options: ["만들 줄 알아요", "만들 수 줄 알아요", "만들어 줄 알아요", "만들은 줄 알아요"], answer: "만들 줄 알아요", why: "ㄹ 收音脱落：만들다 → 만들 줄 알다。" },
+          { q: "“저는 테니스를 칠 줄 알아요.” 的意思是？", options: ["我会打网球。", "我打过网球。", "我想打网球。", "我不打网球。"], answer: "我会打网球。", why: "-ㄹ 줄 알다 = 会做、知道怎么做。" }
+        ]
+      },
+      {
+        id: "g2-3",
+        title: "N(이)나",
+        cn: "名词的「或者」",
+        form: "명사 + (이)나",
+        summary: "接在名词后面，表示从两个以上里面选一个，「……或者……」。",
+        points: [
+          "有收音 → -이나，没有收音 → -나：김밥 → 김밥이나，우유 → 우유나。",
+          "名词用 -（이）나，动词或形容词用 -거나。",
+          "口语里很常用，比「또는」自然得多。"
+        ],
+        examples: [
+          { ko: "도서관이나 카페에서 숙제를 해요.", cn: "在图书馆或咖啡厅做作业。" },
+          { ko: "아침에 빵이나 과일을 먹습니다.", cn: "早上吃面包或水果。" },
+          { ko: "가: 방학에 어디에 가고 싶어요? 나: 제주도나 부산에 가고 싶어요.", cn: "放假想去哪里？想去济州岛或者釜山。" }
+        ],
+        tip: "-（이）나 只贴在名词上；后面接的是动词就要换成 -거나。",
+        quizzes: [
+          { q: "우유___ 마실래요?", options: ["나", "이나", "거나", "이거나"], answer: "나", why: "우유 没有收音 → -나。" },
+          { q: "도서관___ 카페에서 숙제를 해요.", options: ["이나", "나", "거나", "이거나"], answer: "이나", why: "도서관 有收音(ㄴ) → -이나。" },
+          { q: "“아침에 빵이나 과일을 먹습니다.” 的意思是？", options: ["早上吃面包或水果。", "早上只吃面包。", "早上只吃水果。", "早上不吃东西。"], answer: "早上吃面包或水果。", why: "-이나 表示选择其中之一。" }
+        ]
+      },
+      {
+        id: "g2-4",
+        title: "V-거나",
+        cn: "动词的「或者」",
+        form: "동사 + -거나",
+        summary: "接在动词后面，表示在几个动作里选一个，「……或者……」。",
+        points: [
+          "动词词干 + -거나，形态不变：먹다 → 먹거나，가다 → 가거나。",
+          "前后两个动作可以是任选，也可以是反复出现的情况。",
+          "名词用 -（이）나，别混。"
+        ],
+        examples: [
+          { ko: "주말에 같이 밥을 먹거나 영화를 볼까요?", cn: "周末一起吃个饭或者看电影好吗？" },
+          { ko: "부모님이 보고 싶으면 전화하거나 사진을 봐요.", cn: "想父母的时候就打个电话或者看看照片。" },
+          { ko: "가: 한국어 공부가 끝나면 뭐 하고 싶어요? 나: 대학원에 가거나 한국 회사에 취직하고 싶어요.", cn: "韩语学完想做什么？想去读研或者进韩国公司。" }
+        ],
+        tip: "-거나 不看收音，直接贴词干；-（이）나 只接名词。"
+        ,
+        quizzes: [
+          { q: "주말에 밥을 ___ 영화를 볼까요?", options: ["먹거나", "먹으나", "먹이나", "먹거나나"], answer: "먹거나", why: "동사 + -거나：먹- + -거나。" },
+          { q: "맞는 문장을 고르세요.", options: ["부모님이 보고 싶으면 전화하거나 사진을 봐요.", "부모님이 보고 싶으면 전화하나 사진을 봐요.", "부모님이 보고 싶으면 전화이나 사진을 봐요.", "부모님이 보고 싶으면 전화하거나나 사진을 봐요."], answer: "부모님이 보고 싶으면 전화하거나 사진을 봐요.", why: "动词之间用 -거나，不用 -（이）나。" },
+          { q: "“대학원에 가거나 한국 회사에 취직하고 싶어요.” 的意思是？", options: ["想读研或者进韩国公司。", "读研以后进韩国公司。", "先读研再进公司。", "既读研又进公司。"], answer: "想读研或者进韩国公司。", why: "-거나 表示两者选一。" }
+        ]
+      }
+    ]
+  },
+
+  /* ========================= 3과 ========================= */
+  {
+    id: 3,
+    no: "3과",
+    title: "여행 경험",
+    cn: "旅行经历",
+    en: "Travel Experiences",
+    desc: "讲旅行经历：去过哪里、待了几天、风景和食物怎么样。",
+    words: [
+      { ko: "바닷가", cn: "海边", en: "beach" },
+      { ko: "전통 시장", cn: "传统市场", en: "traditional market" },
+      { ko: "관광지", cn: "旅游景点", en: "tourist attraction" },
+      { ko: "미술관", cn: "美术馆", en: "museum" },
+      { ko: "동물원", cn: "动物园", en: "zoo" },
+      { ko: "경치가 아름답다", cn: "风景优美", en: "view is beautiful" },
+      { ko: "음식이 다양하다", cn: "食物多样", en: "to have a variety of food" },
+      { ko: "공기가 맑다", cn: "空气清新", en: "air is clear" },
+      { ko: "숙소가 깨끗하다", cn: "住处干净", en: "accommodation is clean" },
+      { ko: "전통문화", cn: "传统文化", en: "traditional culture" },
+      { ko: "찜질방", cn: "汗蒸房", en: "Korean hot sauna" },
+      { ko: "관악산", cn: "冠岳山", en: "Gwanaksan Mountain" },
+      { ko: "피다", cn: "开花", en: "to bloom" },
+      { ko: "강남역", cn: "江南站", en: "Gangnam Station" },
+      { ko: "갔다 오다", cn: "去过", en: "to have been" },
+      { ko: "여러 가지", cn: "各种各样", en: "various" },
+      { ko: "광고", cn: "广告", en: "advertisement" },
+      { ko: "연휴", cn: "连休", en: "holidays" },
+      { ko: "말", cn: "马", en: "horse" },
+      { ko: "알아보다", cn: "了解", en: "to look into" },
+      { ko: "계획을 세우다", cn: "制定计划", en: "to make plans" },
+      { ko: "예매하다", cn: "预订", en: "to book" },
+      { ko: "예약하다", cn: "预约", en: "to reserve" },
+      { ko: "짐을 싸다", cn: "收拾行李", en: "to pack" },
+      { ko: "하루", cn: "一天", en: "a (one) day" },
+      { ko: "이틀", cn: "两天", en: "two days" },
+      { ko: "사흘", cn: "三天", en: "three days" },
+      { ko: "나흘", cn: "四天", en: "four days" },
+      { ko: "열흘", cn: "十天", en: "ten days" },
+      { ko: "박", cn: "夜", en: "night / stay" },
+      { ko: "시간", cn: "小时", en: "hour(s)" },
+      { ko: "달", cn: "月", en: "month(s)" },
+      { ko: "주 / 주일", cn: "周", en: "week" },
+      { ko: "개월", cn: "个月", en: "month(s)" },
+      { ko: "년", cn: "年", en: "year(s)" },
+      { ko: "여행사", cn: "旅行社", en: "travel agency" },
+      { ko: "상품", cn: "(旅游) 套餐", en: "(travel) package" },
+      { ko: "숙박비", cn: "住宿费", en: "lodging expense" },
+      { ko: "식비", cn: "餐费", en: "food expense" },
+      { ko: "포함하다", cn: "包括", en: "to include" },
+      { ko: "가격", cn: "价格", en: "price" },
+      { ko: "전주", cn: "全州", en: "Jeonju" },
+      { ko: "한옥", cn: "韩屋", en: "Hanok (Korean traditional house)" },
+      { ko: "마을", cn: "村庄", en: "village" },
+      { ko: "셔틀버스", cn: "穿梭巴士", en: "shuttle bus" },
+      { ko: "오랫동안", cn: "很久", en: "for a long time" },
+      { ko: "경험", cn: "经验", en: "experience" },
+      { ko: "다시", cn: "再", en: "again" },
+      { ko: "발표하다", cn: "发表", en: "to present" },
+      { ko: "감사하다", cn: "感谢", en: "to thank" },
+      { ko: "대상", cn: "对象", en: "subject" },
+      { ko: "권", cn: "券", en: "ticket / pass" },
+      { ko: "을 / 를 위한", cn: "为了", en: "for (something / someone)" }
+    ],
+    grammar: [
+      {
+        id: "g3-1",
+        title: "V-아/어 보다",
+        cn: "尝试 · 经历",
+        form: "동사 + -아/어 보다",
+        summary: "接在动词后面，表示试着做一件事，或者有过某种经历。",
+        points: [
+          "词干元音是 ㅏ/ㅗ → -아 보다：가다 → 가 보다。",
+          "其他元音 → -어 보다：만들다 → 만들어 보다。",
+          "하다 → 해 보다：요리하다 → 요리해 보다。"
+        ],
+        examples: [
+          { ko: "KTX를 타 봤어요.", cn: "坐过 KTX。" },
+          { ko: "아르바이트를 해 봤어요.", cn: "做过兼职。" },
+          { ko: "가: 불고기를 먹어 봤어요? 나: 아니요. 아직 안 먹어 봤어요. 가: 그럼 한번 먹어 보세요. 맛있어요.", cn: "吃过烤肉吗？还没。那尝一次吧，很好吃。" }
+        ],
+        tip: "「-아/어 봤어요」是有过这个经历，「-아/어 보세요」是让对方试试看。",
+        quizzes: [
+          { q: "불고기를 ___?", options: ["먹어 봤어요", "먹어 봐요", "먹고 봤어요", "먹은 봤어요"], answer: "먹어 봤어요", why: "过去经历用 -아/어 봤어요：먹다 → 먹어 봤어요。" },
+          { q: "KTX를 ___", options: ["타 봤어요", "타 봐요", "탔어 봤어요", "타고 봤어요"], answer: "타 봤어요", why: "经历用 봤어요，前面用基本形词干：타- + -아 봤어요。" },
+          { q: "“아르바이트를 해 봤어요.” 的意思是？", options: ["做过兼职。", "正在做兼职。", "想去做兼职。", "没做过兼职。"], answer: "做过兼职。", why: "-아/어 봤어요 表示有过这个经历。" }
+        ]
+      },
+      {
+        id: "g3-2",
+        title: "V/Adj-(으)니까 / N(이)니까",
+        cn: "原因",
+        form: "동사·형용사 + -(으)니까 / 명사 + (이)니까",
+        summary: "表示原因，后面常接命令、劝诱或请求，「因为……所以……」。",
+        points: [
+          "动词、形容词有收音 → -으니까，没有收音 → -니까：먹다 → 먹으니까，싸다 → 싸니까。",
+          "名词 + (이)니까：학생 → 학생이니까，의사 → 의사니까。",
+          "「ㄹ」收音脱落：살다 → 사니까。",
+          "后面可以接 -（으）세요 / -（으）ㅂ니다 / -（으）ㄹ까요?，前面可以用过去时。"
+        ],
+        examples: [
+          { ko: "내일 시험을 보니까 열심히 공부하세요.", cn: "明天要考试，好好复习吧。" },
+          { ko: "여기는 도서관이니까 조용히 하세요.", cn: "这里是图书馆，请安静。" },
+          { ko: "가: 수업 끝나고 뭐 할까요? 나: 오늘 날씨가 좋으니까 한강에 갈까요?", cn: "下课做什么？今天天气好，去汉江吧？" }
+        ],
+        tip: "道歉时别用 -니까：「늦어서 죄송합니다」对，「늦었으니까 죄송합니다」不对。",
+        quizzes: [
+          { q: "여기는 도서관___ 조용히 하세요.", options: ["이니까", "으니까", "니까", "인데"], answer: "이니까", why: "名词 + (이)니까：도서관 + 이니까。" },
+          { q: "오늘 날씨가 ___ 한강에 갈까요?", options: ["좋으니까", "좋니까", "좋이니까", "좋은니까"], answer: "좋으니까", why: "좋다 有收音 → -으니까。" },
+          { q: "“내일 시험을 보니까 공부하세요.” 的意思是？", options: ["明天考试，所以好好复习吧。", "明天考完试再复习。", "虽然明天考试，也要复习。", "不知道明天考不考试。"], answer: "明天考试，所以好好复习吧。", why: "-（으）니까 说明理由，后面接命令句。" }
+        ]
+      },
+      {
+        id: "g3-3",
+        title: "N 동안",
+        cn: "……期间",
+        form: "명사 + 동안",
+        summary: "接在表示时间或期间的名词后面，「在……期间」「……之久」。",
+        points: [
+          "名词 + 동안：방학 → 방학 동안，휴가 → 휴가 동안。",
+          "也可以直接接时间量：한 시간 동안、3박 4일 동안。",
+          "前面是动词时要改成名词形，不能说「살 동안」。"
+        ],
+        examples: [
+          { ko: "저는 일 년 동안 한국에 살 거예요.", cn: "我打算在韩国住一年。" },
+          { ko: "우리는 방학 동안 태권도를 배웠습니다.", cn: "我们放假期间学了跆拳道。" },
+          { ko: "가: 하루에 몇 시간 동안 운동해요? 나: 한 시간 동안 운동해요.", cn: "一天运动几个小时？运动一个小时。" }
+        ],
+        tip: "동안 前面必须是名词或时间量；「사는 동안」这种要加 -는 것 变成名词才行。",
+        quizzes: [
+          { q: "저는 일 년 ___ 한국에 살 거예요.", options: ["동안", "에게", "에서", "까지"], answer: "동안", why: "일 년 + 동안 = 一年的期间。" },
+          { q: "가: 하루에 몇 시간 ___ 운동해요?", options: ["동안", "부터", "보다", "처럼"], answer: "동안", why: "时间量 + 동안。" },
+          { q: "“우리는 방학 동안 태권도를 배웠습니다.” 的意思是？", options: ["我们放假期间学了跆拳道。", "我们放假前学了跆拳道。", "我们放假后学跆拳道。", "我们放假时没学跆拳道。"], answer: "我们放假期间学了跆拳道。", why: "방학 동안 = 放假期间。" }
+        ]
+      },
+      {
+        id: "g3-4",
+        title: "V-고 나서",
+        cn: "……之后",
+        form: "동사 + -고 나서",
+        summary: "表示前一个动作完全做完之后，再做下一个动作。",
+        points: [
+          "动词词干 + -고 나서，形态不变：먹다 → 먹고 나서，자다 → 자고 나서。",
+          "比单纯的 -고 更强调「前一件事做完了」。",
+          "前面不加时制：不能说「먹었고 나서」。"
+        ],
+        examples: [
+          { ko: "밥을 먹고 나서 약을 먹어야 해요.", cn: "吃完饭再吃药。" },
+          { ko: "운동하고 나서 샤워했어요.", cn: "运动完洗了澡。" },
+          { ko: "가: 지금 예약해야 돼요? 나: 아니요. 천천히 생각해 보고 나서 연락 주세요.", cn: "现在就得预约吗？不用，慢慢想好再联系我。" }
+        ],
+        tip: "-고 나서 只表示「做完之后」，不表示原因；原因要用 -아/어서 或 -（으）니까。",
+        quizzes: [
+          { q: "밥을 ___ 약을 먹어야 해요.", options: ["먹고 나서", "먹었고 나서", "먹은 나서", "먹어 나서"], answer: "먹고 나서", why: "-고 나서 前面不加时制：먹- + -고 나서。" },
+          { q: "운동___ 샤워했어요.", options: ["하고 나서", "하나서", "한 나서", "해 나서"], answer: "하고 나서", why: "동사 + -고 나서：하- + -고 나서。" },
+          { q: "“생각해 보고 나서 연락 주세요.” 的意思是？", options: ["想好了再联系我。", "现在马上联系我。", "一边想一边联系我。", "不要联系我。"], answer: "想好了再联系我。", why: "-고 나서 表示前一个动作完成后再做下一个。" }
+        ]
+      }
+    ]
+  },
+
+  /* ========================= 4과 ========================= */
+  {
+    id: 4,
+    no: "4과",
+    title: "쇼핑",
+    cn: "购物",
+    en: "Shopping",
+    desc: "买东西：比价格、试尺码、换货退货、说喜欢不喜欢。",
+    words: [
+      { ko: "가격이 싸다 / 비싸다", cn: "价格便宜 / 贵", en: "price is cheap / expensive" },
+      { ko: "색깔이 밝다 / 어둡다", cn: "颜色亮 / 暗", en: "color is bright / dark" },
+      { ko: "사이즈가 크다 / 작다", cn: "尺码大 / 小", en: "size is big / small" },
+      { ko: "길이가 길다 / 짧다", cn: "长度长 / 短", en: "length is long / short" },
+      { ko: "굽이 높다 / 낮다", cn: "鞋跟高 / 低", en: "heel is high / low" },
+      { ko: "단순하다", cn: "设计华丽 / 简约", en: "design is flashy / simple" },
+      { ko: "잘 맞다 / 안 맞다", cn: "尺码合适 / 不合适", en: "size fits well / does not fit well" },
+      { ko: "마음에 들다 / 안 들다", cn: "喜欢 / 不喜欢", en: "to like it / not like it" },
+      { ko: "안 어울리다", cn: "很配 / 不配", en: "to suit well / not suit well" },
+      { ko: "인기 있다", cn: "受欢迎", en: "to be popular" },
+      { ko: "손님", cn: "顾客", en: "customer" },
+      { ko: "넥타이", cn: "领带", en: "necktie" },
+      { ko: "필요하다", cn: "需要", en: "to need" },
+      { ko: "선물하다", cn: "送礼物", en: "to gift" },
+      { ko: "밝은색", cn: "亮色", en: "bright color" },
+      { ko: "어두운색", cn: "暗色", en: "dark color" },
+      { ko: "스카프", cn: "围巾", en: "scarf" },
+      { ko: "상품", cn: "商品", en: "product" },
+      { ko: "배송비", cn: "运费", en: "shipping fee" },
+      { ko: "장바구니", cn: "购物车", en: "cart" },
+      { ko: "할인하다", cn: "打折", en: "to discount" },
+      { ko: "선택하다", cn: "选择", en: "to select" },
+      { ko: "구매하다", cn: "购买", en: "to purchase" },
+      { ko: "주문하다", cn: "订购", en: "to order" },
+      { ko: "문의하다", cn: "咨询", en: "to inquire" },
+      { ko: "교환하다", cn: "换货", en: "to exchange" },
+      { ko: "환불하다", cn: "退款", en: "to refund" },
+      { ko: "추석", cn: "中秋节", en: "Chuseok (Sino-Korean) / Korean Thanksgiving Day" },
+      { ko: "최대", cn: "最大", en: "maximum" },
+      { ko: "할인받다", cn: "享受折扣", en: "to receive a discount" },
+      { ko: "모든", cn: "所有", en: "every" },
+      { ko: "다르다", cn: "不同", en: "to be different" },
+      { ko: "내용", cn: "内容", en: "content" },
+      { ko: "이유", cn: "理由", en: "reason" },
+      { ko: "새", cn: "新", en: "new" },
+      { ko: "배송", cn: "配送", en: "shipping" },
+      { ko: "확인하다", cn: "确认", en: "to confirm" },
+      { ko: "말씀하다", cn: "说(您)", en: "to speak (honorific expression)" },
+      { ko: "포장하다", cn: "包装", en: "to wrap" },
+      { ko: "택배", cn: "快递", en: "delivery service" },
+      { ko: "자세하다", cn: "详细", en: "to be detailed" },
+      { ko: "저희", cn: "我们", en: "our (humble expression)" },
+      { ko: "이용하다", cn: "使用", en: "to use" },
+      { ko: "환불받다", cn: "收到退款", en: "to receive a refund" },
+      { ko: "물어보다", cn: "问", en: "to ask" },
+      { ko: "기타", cn: "其他", en: "other" },
+      { ko: "동대문", cn: "东大门", en: "Dongdaemun" },
+      { ko: "양재", cn: "良才", en: "Yangjae" },
+      { ko: "노량진", cn: "鹭梁津", en: "Noryangjin" },
+      { ko: "수산 시장", cn: "水产市场", en: "Fish Market" }
+    ],
+    grammar: [
+      {
+        id: "g4-1",
+        title: "V-는 / Adj-(으)ㄴ / N인 것 같다",
+        cn: "好像……",
+        form: "동사 + -는 것 같다 / 형용사 + -(으)ㄴ 것 같다 / 명사 + 인 것 같다",
+        summary: "表示推测，「好像……」「看起来……」。说话人不是百分之百确定。",
+        points: [
+          "动词 + -는 것 같다：먹다 → 먹는 것 같다。",
+          "形容词有收音 → -은 것 같다，没有收音 → -ㄴ 것 같다：작다 → 작은 것 같다，크다 → 큰 것 같다。",
+          "名词 + 인 것 같다：선생님 → 선생님인 것 같다。",
+          "「ㄹ」收音脱落；있다/없다 用 -는 것 같다。"
+        ],
+        examples: [
+          { ko: "제나 씨는 코트를 자주 입는 것 같아요.", cn: "耶娜好像常穿大衣。" },
+          { ko: "다니엘 씨는 인형을 잘 만드는 것 같아요.", cn: "丹尼尔好像很会做玩偶。" },
+          { ko: "이 구두가 좀 비싼 것 같아요.", cn: "这双皮鞋好像有点贵。" },
+          { ko: "가: 저 사람은 누구예요? 나: 나나 씨 동생인 것 같아요.", cn: "那个人是谁？好像是娜娜的弟弟。" }
+        ],
+        tip: "是推测，所以语气留余地；自己已经确定的事不用它，会显得没把握。",
+        quizzes: [
+          { q: "제나 씨는 코트를 자주 ___ 것 같아요.", options: ["입는", "입은", "입을", "입고"], answer: "입는", why: "动词推测用 -는 것 같다：입- + -는。" },
+          { q: "이 구두가 좀 ___ 것 같아요.", options: ["비싼", "비싸는", "비쌀", "비싸은"], answer: "비싼", why: "비싸다 没有收音 → -ㄴ 것 같다。" },
+          { q: "“저 사람은 나나 씨 동생인 것 같아요.” 的意思是？", options: ["那个人好像是娜娜的弟弟。", "那个人是娜娜的弟弟。", "那个人不是娜娜的弟弟。", "那个人认识娜娜。"], answer: "那个人好像是娜娜的弟弟。", why: "인 것 같다 表示推测。" }
+        ]
+      },
+      {
+        id: "g4-2",
+        title: "N보다",
+        cn: "比……",
+        form: "명사 + 보다",
+        summary: "表示比较，「比……」。보다 前面的名词就是比较的基准。",
+        points: [
+          "名词 + 보다：오늘 → 오늘보다，어제 → 어제보다。",
+          "보다 放在比较对象前后都行：어제보다 오늘이 더 추워요 = 오늘이 어제보다 더 추워요。",
+          "常和 더 / 덜 一起用。"
+        ],
+        examples: [
+          { ko: "저는 형보다 키가 커요.", cn: "我比哥哥个子高。" },
+          { ko: "축구보다 농구를 더 좋아해요.", cn: "比起足球更喜欢篮球。" },
+          { ko: "가: 비행기표가 비싸네요. 나: 작년에는 올해보다 더 비쌌어요.", cn: "机票好贵。去年比今年还贵。" }
+        ],
+        tip: "比较对象在前：「나보다 잘해요」= 做得比我好；顺序反了意思就反。",
+        quizzes: [
+          { q: "저는 형___ 키가 커요.", options: ["보다", "부터", "까지", "처럼"], answer: "보다", why: "명사 + 보다 表示比较基准。" },
+          { q: "축구___ 농구를 더 좋아해요.", options: ["보다", "에서", "에게", "으로"], answer: "보다", why: "축구 + 보다 = 比起足球。" },
+          { q: "“작년에는 올해보다 더 비쌌어요.” 的意思是？", options: ["去年比今年更贵。", "今年比去年更贵。", "今年和去年一样贵。", "去年比今年便宜。"], answer: "去年比今年更贵。", why: "올해보다 = 比今年，所以是去年更贵。" }
+        ]
+      },
+      {
+        id: "g4-3",
+        title: "V-(으)ㄴ 명사",
+        cn: "……过的",
+        form: "동사 + -(으)ㄴ + 명사",
+        summary: "动词的过去式定语形，用来修饰后面的名词，「做过的……」「已经……的」。",
+        points: [
+          "有收音 → -은，没有收音 → -ㄴ：먹다 → 먹은，사다 → 산。",
+          "「ㄹ」收音脱落：만들다 → 만든。",
+          "现在时定语是 -는（먹는 사람），过去是 -（으）ㄴ（먹은 사람）。"
+        ],
+        examples: [
+          { ko: "어제 먹은 피자가 맛있었어요.", cn: "昨天吃的披萨很好吃。" },
+          { ko: "지난 방학에 보낸 편지가 지금 도착했어요.", cn: "放假时寄的信现在到了。" },
+          { ko: "제가 만든 케이크예요. 한번 드셔 보세요.", cn: "我做的蛋糕，请尝尝。" }
+        ],
+        tip: "-（으）ㄴ 表过去，-는 表现在；「먹는 피자」是正在吃的，「먹은 피자」是吃过的。",
+        quizzes: [
+          { q: "어제 ___ 피자가 맛있었어요.", options: ["먹은", "먹는", "먹을", "먹고"], answer: "먹은", why: "먹- 有收音 → -은：먹은 피자。" },
+          { q: "제가 ___ 케이크예요.", options: ["만든", "만드는", "만들", "만들어"], answer: "만든", why: "ㄹ 收音脱落：만들다 → 만든。" },
+          { q: "“지난 방학에 보낸 편지가 도착했어요.” 的意思是？", options: ["放假时寄的信到了。", "放假时要寄信。", "放假时收到了信。", "放假时写的信还没到。"], answer: "放假时寄的信到了。", why: "보낸 = 寄过的，修饰 편지。" }
+        ]
+      },
+      {
+        id: "g4-4",
+        title: "N(으)로",
+        cn: "用……、坐……",
+        form: "명사 + (으)로",
+        summary: "接在名词后，表示手段、工具或方式，「用……」「坐……」。",
+        points: [
+          "有收音 → -으로，没有收音 → -로：볼펜 → 볼펜으로，지우개 → 지우개로。",
+          "「ㄹ」收音用 -로：물 → 물로。",
+          "交通手段也用它：지하철로、버스로。"
+        ],
+        examples: [
+          { ko: "편지를 손으로 썼어요.", cn: "信是用手写的。" },
+          { ko: "젓가락이 없으니까 포크로 드세요.", cn: "没有筷子，请用叉子吧。" },
+          { ko: "가: 학교에 뭘 타고 갔어요? 나: 지하철로 갔어요.", cn: "坐什么去学校的？坐地铁去的。" }
+        ],
+        tip: "-（으）로 是工具或手段；目的地用 -에：「학교에 갔어요」，不是「학교로 갔어요」。",
+        quizzes: [
+          { q: "편지를 ___ 썼어요.", options: ["손으로", "손로", "손에서", "손보다"], answer: "손으로", why: "손 有收音(ㄴ) → -으로。" },
+          { q: "지우개___ 지우세요.", options: ["로", "으로", "에서", "까지"], answer: "로", why: "지우개 没有收音 → -로。" },
+          { q: "“지하철로 갔어요.” 的意思是？", options: ["坐地铁去的。", "在地铁站。", "从地铁出来。", "要去地铁。"], answer: "坐地铁去的。", why: "-（으）로 表示交通手段。" }
+        ]
+      }
+    ]
+  },
+
+  /* ========================= 5과 ========================= */
+  {
+    id: 5,
+    no: "5과",
+    title: "우체국과 은행",
+    cn: "邮局与银行",
+    en: "Post Offices & Banks",
+    desc: "寄包裹、贴邮票、存取钱、办卡、按密码。",
+    words: [
+      { ko: "상자", cn: "箱子", en: "box" },
+      { ko: "우표를 붙이다", cn: "贴邮票", en: "to attach a stamp" },
+      { ko: "우편번호를 쓰다", cn: "写邮政编码", en: "to write the zip code" },
+      { ko: "번호표를 뽑다", cn: "取号", en: "to take a number ticket" },
+      { ko: "엽서를 보내다 / 부치다", cn: "寄明信片", en: "to send / ship a postcard" },
+      { ko: "소포를 보내다 / 부치다", cn: "寄包裹", en: "to send / ship a package" },
+      { ko: "소포를 포장하다", cn: "打包包裹", en: "to wrap a package" },
+      { ko: "봉투에 넣다", cn: "装进信封", en: "to put in an envelope" },
+      { ko: "서류", cn: "文件", en: "document" },
+      { ko: "저울", cn: "秤", en: "scale" },
+      { ko: "올리다", cn: "放上去", en: "to place on top" },
+      { ko: "들다", cn: "装", en: "to contain" },
+      { ko: "콜롬비아", cn: "哥伦比亚", en: "Colombia" },
+      { ko: "케냐", cn: "肯尼亚", en: "Kenya" },
+      { ko: "택배 기사", cn: "快递员", en: "courier" },
+      { ko: "맞다", cn: "对", en: "to be correct" },
+      { ko: "문", cn: "门", en: "door" },
+      { ko: "놓다", cn: "放", en: "to place" },
+      { ko: "정도", cn: "左右", en: "approximately" },
+      { ko: "요금", cn: "费用", en: "rate" },
+      { ko: "통장", cn: "存折", en: "bankbook" },
+      { ko: "체크카드", cn: "借记卡", en: "debit card" },
+      { ko: "신용카드", cn: "信用卡", en: "credit card" },
+      { ko: "신분증을 내다", cn: "出示身份证", en: "to provide one’s ID" },
+      { ko: "신청서를 쓰다", cn: "填写申请书", en: "to fill out an application" },
+      { ko: "서명하다", cn: "签名", en: "to sign" },
+      { ko: "비밀번호를 누르다", cn: "输入密码", en: "to enter the password" },
+      { ko: "돈을 넣다", cn: "存款", en: "to deposit money" },
+      { ko: "돈을 보내다", cn: "汇款", en: "to send money" },
+      { ko: "입금", cn: "存款", en: "deposit" },
+      { ko: "출금", cn: "取款", en: "withdrawal" },
+      { ko: "환전", cn: "换钱", en: "foreign exchange" },
+      { ko: "송금", cn: "汇款", en: "wire transfer" },
+      { ko: "이체", cn: "转账", en: "transfer" },
+      { ko: "취소", cn: "取消", en: "cancel" },
+      { ko: "자리", cn: "位", en: "digit" },
+      { ko: "틀리다", cn: "错", en: "to be incorrect" },
+      { ko: "첫", cn: "第一个", en: "first" },
+      { ko: "성공", cn: "成功", en: "success" },
+      { ko: "다녀오다", cn: "去一趟", en: "to go to and from" },
+      { ko: "창구", cn: "窗口", en: "(bank teller) window" },
+      { ko: "달러", cn: "美元", en: "dollar" },
+      { ko: "걱정하다", cn: "担心", en: "to worry" },
+      { ko: "그렇지만", cn: "但是", en: "but" },
+      { ko: "은행원", cn: "银行职员", en: "teller" },
+      { ko: "추가", cn: "追加", en: "additional" },
+      { ko: "서비스", cn: "服务", en: "service" },
+      { ko: "우편", cn: "邮件", en: "mail" },
+      { ko: "예금", cn: "存款", en: "deposit / savings" },
+      { ko: "보험", cn: "保险", en: "insurance" }
+    ],
+    grammar: [
+      {
+        id: "g5-1",
+        title: "V-는데요 / Adj-(으)ㄴ데요 / N인데요",
+        cn: "说出来等反应",
+        form: "동사 + -는데요 / 형용사 + -(으)ㄴ데요 / 명사 + 인데요",
+        summary: "先把一个事实说出来，等对方接话，「……是……的」。语气比 -습니다 软。",
+        points: [
+          "动词 + -는데요：가다 → 가는데요。",
+          "形容词有收音 → -은데요，没有收音 → -ㄴ데요：작다 → 작은데요，크다 → 큰데요。",
+          "名词 + 인데요：학생 → 학생인데요；있다/없다 用 -는데요。",
+          "过去 → -았는데요/었는데요：갔는데요、따뜻했는데요。"
+        ],
+        examples: [
+          { ko: "가: 운동하러 가요? 나: 아니요. 학교에 가는데요.", cn: "去运动吗？不是，要去学校。" },
+          { ko: "가: 옷이 잘 맞아요? 나: 아니요. 저한테 좀 작은데요.", cn: "衣服合身吗？不太合，对我来说小了点。" },
+          { ko: "가: 어디에 사세요? 나: 서울대 기숙사에 사는데요.", cn: "你住哪里？住在首尔大宿舍。" }
+        ],
+        tip: "句尾升调是「等你接着说」，降调就是普通陈述；接电话以外，先把情况摆出来再请对方接话，这招很常用。",
+        quizzes: [
+          { q: "가: 운동하러 가요? 나: 아니요. 학교에 ___.", options: ["가는데요", "가는에요", "가은데요", "갑니다요"], answer: "가는데요", why: "动词 + -는데요：가- + -는데요。" },
+          { q: "저한테 좀 ___.", options: ["작은데요", "작는데요", "작는 데요", "작인데요"], answer: "작은데요", why: "작다 有收音 → -은데요。" },
+          { q: "“서울대 기숙사에 사는데요.” 的意思是？", options: ["我住首尔大宿舍。", "我不住首尔大宿舍。", "我想住首尔大宿舍。", "首尔大宿舍很远。"], answer: "我住首尔大宿舍。", why: "-는데요 先把情况说出来，等对方反应。" }
+        ]
+      },
+      {
+        id: "g5-2",
+        title: "V/Adj-(으)ㄹ 거예요",
+        cn: "推测 · 大概会",
+        form: "동사·형용사 + -(으)ㄹ 거예요",
+        summary: "对将来的事情做推测，「大概会……」「应该会……」。",
+        points: [
+          "有收音 → -을 거예요，没有收音 → -ㄹ 거예요：읽다 → 읽을 거예요，비싸다 → 비쌀 거예요。",
+          "「ㄹ」收音脱落。",
+          "过去的推测用 -았을/었을 거예요。"
+        ],
+        examples: [
+          { ko: "에릭 씨는 치킨을 좋아하니까 삼겹살도 잘 먹을 거예요.", cn: "埃里克喜欢炸鸡，五花肉应该也会吃得好。" },
+          { ko: "가: 테오 씨 전화번호를 아세요? 나: 아니요. 저는 모르는데요. 아마 다니엘 씨가 알 거예요.", cn: "知道泰奥的电话吗？不知道，丹尼尔大概知道。" },
+          { ko: "가: 지금 퇴근 시간이라서 더 오래 걸릴 거예요.", cn: "现在是下班时间，会更久。" }
+        ],
+        tip: "「-을 거예요」也能说自己的打算，但第一人称多用「-（으）ㄹ게요」更口语。",
+        quizzes: [
+          { q: "비싸다 + -(으)ㄹ 거예요 는?", options: ["비쌀 거예요", "비싸을 거예요", "비싼 거예요", "비싸는 거예요"], answer: "비쌀 거예요", why: "비싸- 没有收音 → -ㄹ 거예요。" },
+          { q: "아마 다니엘 씨가 ___.", options: ["알 거예요", "알을 거예요", "아는 거예요", "알는 거예요"], answer: "알 거예요", why: "알다 是 ㄹ 收音，直接 -ㄹ 거예요。" },
+          { q: "“삼겹살도 잘 먹을 거예요.” 的意思是？", options: ["五花肉应该也会吃得很好。", "不想吃五花肉。", "昨天吃了五花肉。", "正在吃五花肉。"], answer: "五花肉应该也会吃得很好。", why: "-（으）ㄹ 거예요 表推测。" }
+        ]
+      },
+      {
+        id: "g5-3",
+        title: "'ㄹ' 불규칙",
+        cn: "ㄹ 不规则",
+        form: "ㄹ 收音 + -아/어 → ㄹ 脱落并双写",
+        summary: "词干以 ㄹ 收尾的动词、形容词，接 -아/어 时 ㄹ 脱落，再加一个 ㄹ。",
+        points: [
+          "모르다 → 몰라요，오르다 → 올라요。",
+          "누르다 → 눌러요，부르다 → 불러요，서두르다 → 서둘러요。",
+          "다르다 → 달라요，빠르다 → 빨라요。"
+        ],
+        examples: [
+          { ko: "선생님이 학생의 이름을 불렀어요.", cn: "老师叫了学生的名字。" },
+          { ko: "한국과 우리 나라는 문화가 달라서 재미있어요.", cn: "韩国和我们国家文化不同，挺有意思。" },
+          { ko: "가: 왜 지하철을 타고 왔어요? 나: 출근 시간에는 지하철이 택시보다 빨라요.", cn: "为什么坐地铁来？上班时间地铁比出租车快。" }
+        ],
+        tip: "只影响 -아/어 系列；모릅니다、모를 거예요 里 ㄹ 不脱落。",
+        quizzes: [
+          { q: "모르다 + -아요 는?", options: ["몰라요", "모르아요", "몰러요", "모라요"], answer: "몰라요", why: "ㄹ 不规则：모르- + -아요 → 몰라요。" },
+          { q: "부르다 + -어요 는?", options: ["불러요", "부르어요", "불르요", "부러요"], answer: "불러요", why: "ㄹ 不规则：부르- + -어요 → 불러요。" },
+          { q: "“지하철이 택시보다 빨라요.” 的意思是？", options: ["地铁比出租车快。", "出租车比地铁快。", "地铁和出租车一样快。", "地铁比出租车慢。"], answer: "地铁比出租车快。", why: "빠르다 → 빨라요，보다 = 比。" }
+        ]
+      },
+      {
+        id: "g5-4",
+        title: "V-(으)면 되다",
+        cn: "只要……就行",
+        form: "동사 + -(으)면 되다",
+        summary: "表示只要做某个动作就够、就没问题，「……就行」。",
+        points: [
+          "有收音 → -으면 되다，没有收音 → -면 되다：먹다 → 먹으면 되다，가다 → 가면 되다。",
+          "「ㄹ」收音 → -면 되다：만들다 → 만들면 되다。",
+          "后面常接 -（으）세요 / -ㅂ니다。"
+        ],
+        examples: [
+          { ko: "현금이 없으면 카드로 내면 됩니다.", cn: "没有现金用卡付就行。" },
+          { ko: "가: 선생님, 이 책을 언제까지 읽어야 돼요? 나: 이번 주 토요일까지 읽으면 돼요.", cn: "老师，这本书要读到什么时候？读到这周六就行。" },
+          { ko: "가: 학생증을 잃어버렸어요. 어떻게 하지요? 나: 사무실에 가서 다시 만들면 됩니다.", cn: "学生证丢了，怎么办？去办公室重新办就行。" }
+        ],
+        tip: "「-면 되다」= 只要这样就 OK；「-아/어야 되다」= 必须这样做，两个语气不一样。",
+        quizzes: [
+          { q: "현금이 없으면 카드로 ___ 됩니다.", options: ["내면", "내으면", "내서", "내고"], answer: "내면", why: "내- 没有收音 → -면 되다。" },
+          { q: "이번 주 토요일까지 ___ 돼요.", options: ["읽으면", "읽면", "읽어면", "읽고면"], answer: "읽으면", why: "읽- 有收音 → -으면 되다。" },
+          { q: "“사무실에 가서 다시 만들면 됩니다.” 的意思是？", options: ["去办公室重新办就行。", "不用去办公室。", "办公室已经关了。", "必须今天办完。"], answer: "去办公室重新办就行。", why: "-면 되다 = 只要……就行。" }
+        ]
+      }
+    ]
+  },
+
+  /* ========================= 6과 ========================= */
+  {
+    id: 6,
+    no: "6과",
+    title: "하루 일과",
+    cn: "一天的日程",
+    en: "Daily Routine",
+    desc: "一天的作息：洗漱、打扫、买菜、上课，以及之前之后。",
+    words: [
+      { ko: "정리하다", cn: "收拾", en: "to clean up" },
+      { ko: "닦다", cn: "擦", en: "to mop" },
+      { ko: "세탁기를 돌리다", cn: "用洗衣机洗衣服", en: "to run the washing machine" },
+      { ko: "옷을 빨다", cn: "洗衣服", en: "to wash clothes" },
+      { ko: "청소기를 돌리다", cn: "吸尘", en: "to vacuum" },
+      { ko: "설거지하다", cn: "洗碗", en: "to do the dishes" },
+      { ko: "그릇을 씻다", cn: "洗盘子", en: "to wash the plates" },
+      { ko: "컵", cn: "杯子", en: "cup" },
+      { ko: "숟가락", cn: "勺子", en: "spoon" },
+      { ko: "젓가락", cn: "筷子", en: "chopstick(s)" },
+      { ko: "쓰레기를 버리다", cn: "扔垃圾", en: "to throw away trash" },
+      { ko: "음식물 쓰레기", cn: "厨余垃圾", en: "food waste" },
+      { ko: "일반 쓰레기", cn: "一般垃圾", en: "general waste" },
+      { ko: "재활용 쓰레기", cn: "可回收垃圾", en: "recyclable waste" },
+      { ko: "참", cn: "真", en: "very" },
+      { ko: "이제", cn: "现在", en: "now" },
+      { ko: "지저분하다", cn: "脏乱", en: "to be messy" },
+      { ko: "대청소", cn: "大扫除", en: "spring cleaning" },
+      { ko: "그동안", cn: "其间", en: "in the meantime" },
+      { ko: "넓다", cn: "宽敞", en: "to be spacious" },
+      { ko: "로봇", cn: "机器人", en: "robot" },
+      { ko: "사이트", cn: "网站", en: "site" },
+      { ko: "집안일", cn: "家务", en: "household chores" },
+      { ko: "가전제품", cn: "家电", en: "appliances" },
+      { ko: "갖다", cn: "有", en: "to have" },
+      { ko: "나가다 / 나오다", cn: "出去 / 出来", en: "to leave / come out" },
+      { ko: "화장을 지우다", cn: "卸妆", en: "to remove one’s makeup" },
+      { ko: "머리를 감다", cn: "洗头", en: "to wash one’s hair" },
+      { ko: "목욕하다", cn: "洗澡", en: "to take a bath" },
+      { ko: "예습하다", cn: "预习", en: "to preview" },
+      { ko: "수업을 듣다", cn: "上课", en: "to take classes" },
+      { ko: "복습하다", cn: "复习", en: "to review" },
+      { ko: "낮잠을 자다", cn: "睡午觉", en: "to take a nap" },
+      { ko: "일기를 쓰다", cn: "写日记", en: "to write a diary" },
+      { ko: "통화를 하다", cn: "通话", en: "to talk on the phone" },
+      { ko: "원고", cn: "稿件", en: "manuscript" },
+      { ko: "혹시", cn: "或许", en: "by any chance" },
+      { ko: "생각하다", cn: "想", en: "to think" },
+      { ko: "귀걸이", cn: "耳环", en: "earring" },
+      { ko: "깜짝", cn: "吓一跳", en: "astonishingly" },
+      { ko: "놀라다", cn: "吃惊", en: "to be surprised" },
+      { ko: "잠깐", cn: "暂时", en: "momentarily" }
+    ],
+    grammar: [
+      {
+        id: "g6-1",
+        title: "N마다",
+        cn: "每一个 · 每隔",
+        form: "명사 + 마다",
+        summary: "接在名词后面，表示「每一个」「每次」。接时间名词时，表示每隔多久反复一次。",
+        points: [
+          "名词 + 마다：날 → 날마다，나라 → 나라마다。",
+          "时间名词 + 마다 → 「每隔……」：10분마다 = 每十分钟。",
+          "날마다 / 주마다 / 달마다 / 해마다 可以说成 매일 / 매주 / 매달 / 매년。"
+        ],
+        examples: [
+          { ko: "저는 날마다 한국어를 공부해요.", cn: "我每天都学韩语。" },
+          { ko: "이 버스는 10분마다 옵니다.", cn: "这趟公交车每十分钟来一班。" },
+          { ko: "나라마다 문화가 달라요.", cn: "每个国家的文化都不一样。" }
+        ],
+        tip: "매일 和 날마다 意思一样；매일 更书面，날마다 更口语。",
+        quizzes: [
+          { q: "이 버스는 10분___ 옵니다.", options: ["마다", "에는", "에서", "까지"], answer: "마다", why: "时间名词 + 마다 = 每隔……：10분마다。" },
+          { q: "저는 ___ 한국어를 공부해요.", options: ["날마다", "날보다", "날에서", "날까지"], answer: "날마다", why: "날 + 마다 = 每天。" },
+          { q: "“나라마다 문화가 달라요.” 的意思是？", options: ["每个国家的文化都不一样。", "这个国家的文化很特别。", "别的国家文化一样。", "我想去别的国家。"], answer: "每个国家的文化都不一样。", why: "나라마다 = 每个国家。" }
+        ]
+      },
+      {
+        id: "g6-2",
+        title: "V-(으)ㄹ게요",
+        cn: "我来做 · 约定",
+        form: "동사 + -(으)ㄹ게요",
+        summary: "接在动词后，表示说话人的意志或跟对方的约定，「我来……」「我会……」。主语一般是「我」。",
+        points: [
+          "有收音 → -을게요，没有收音 → -ㄹ게요：읽다 → 읽을게요，사다 → 살게요。",
+          "「ㄹ」收音脱落。",
+          "正式场合用 -겠습니다：제가 예약하겠습니다。"
+        ],
+        examples: [
+          { ko: "제가 방을 닦을게요.", cn: "我来擦房间。" },
+          { ko: "가: 누가 나나 씨한테 전화할 거예요? 나: 제가 할게요.", cn: "谁给娜娜打电话？我来打。" },
+          { ko: "제가 식당을 예약하겠습니다. 다음 주에 다시 오겠습니다.", cn: "我来订餐厅。下周再来。" }
+        ],
+        tip: "-（으）ㄹ게요 只用于自己和对方的约定；说别人的事要用 -（으）ㄹ 거예요。",
+        quizzes: [
+          { q: "제가 방을 ___.", options: ["닦을게요", "닦을 거예요", "닦게요", "닦을래요"], answer: "닦을게요", why: "닦다 有收音 → -을게요，表示我来做。" },
+          { q: "가: 누가 전화할 거예요? 나: 제가 ___.", options: ["할게요", "할 거예요", "하게요", "하을게요"], answer: "할게요", why: "하- 没有收音 → -ㄹ게요。" },
+          { q: "“제가 피자를 만들게요.” 的意思是？", options: ["我来做披萨。", "你做披萨。", "我想吃披萨。", "披萨已经做好了。"], answer: "我来做披萨。", why: "-（으）ㄹ게요 表示「我来做」的意志。" }
+        ]
+      },
+      {
+        id: "g6-3",
+        title: "V-기 전에",
+        cn: "在……之前",
+        form: "동사 + -기 전에",
+        summary: "表示后一个动作先发生，「在……之前」。",
+        points: [
+          "动词词干 + -기 전에，形态不变：먹다 → 먹기 전에。",
+          "前面不能加「았/었」：밥을 먹었기 전에 ×。",
+          "名词后面只用 전에：식사 전에、10분 전에。"
+        ],
+        examples: [
+          { ko: "밥을 먹기 전에 손을 씻으세요.", cn: "吃饭前请洗手。" },
+          { ko: "수영하기 전에 준비운동을 해야 돼요.", cn: "游泳前得做热身。" },
+          { ko: "가: 한국에 오기 전에 무슨 일을 하셨어요? 나: 한국에 오기 전에 군인이었어요.", cn: "来韩国之前做什么？来之前是军人。" }
+        ],
+        tip: "「-기 전에」前面永远是基本形；说话时「먹기 전에」别说成「먹은 전에」。",
+        quizzes: [
+          { q: "밥을 ___ 손을 씻으세요.", options: ["먹기 전에", "먹은 전에", "먹을 전에", "먹어 전에"], answer: "먹기 전에", why: "동사 + -기 전에，不加时制。" },
+          { q: "한국에 ___ 무슨 일을 하셨어요?", options: ["오기 전에", "온 전에", "올 전에", "왔기 전에"], answer: "오기 전에", why: "오- + -기 전에。" },
+          { q: "“수영하기 전에 준비운동을 해야 돼요.” 的意思是？", options: ["游泳前得做热身。", "游泳后要做热身。", "游泳时不用热身。", "热身以后去游泳。"], answer: "游泳前得做热身。", why: "-기 전에 = 在……之前。" }
+        ]
+      },
+      {
+        id: "g6-4",
+        title: "V-(으)ㄴ 후에",
+        cn: "在……之后",
+        form: "동사 + -(으)ㄴ 후에",
+        summary: "表示前一个动作结束之后，后一个动作才发生，「……之后」。",
+        points: [
+          "有收音 → -은 후에，没有收音 → -ㄴ 후에：먹다 → 먹은 후에，숙제하다 → 숙제한 후에。",
+          "「ㄹ」收音脱落：만들다 → 만든 후에。",
+          "可以和 -（으）ㄴ 다음에 / -（으）ㄴ 뒤에 互换。"
+        ],
+        examples: [
+          { ko: "저는 보통 아침을 먹은 후에 운동하러 가요.", cn: "我通常吃完早饭去运动。" },
+          { ko: "설명을 다 들은 후에 질문하세요.", cn: "听完说明再提问。" },
+          { ko: "가: 주말에 뭐 했어요? 나: 일어나서 집을 청소한 후에 친구들을 만났어요.", cn: "周末做什么了？起来打扫完屋子见了朋友。" }
+        ],
+        tip: "「후에」前是 -（으）ㄴ，不是 -는；「먹는 후에」是典型错误。",
+        quizzes: [
+          { q: "아침을 ___ 운동하러 가요.", options: ["먹은 후에", "먹는 후에", "먹을 후에", "먹고 후에"], answer: "먹은 후에", why: "동사 + -（으）ㄴ 후에：먹- 有收音 → 먹은。" },
+          { q: "집을 ___ 친구들을 만났어요.", options: ["청소한 후에", "청소하는 후에", "청소할 후에", "청소해 후에"], answer: "청소한 후에", why: "청소하- 没有收音 → -ㄴ 후에。" },
+          { q: "“설명을 다 들은 후에 질문하세요.” 的意思是？", options: ["听完说明再提问。", "提问以后再听说明。", "一边听说明一边提问。", "不用听说明直接提问。"], answer: "听完说明再提问。", why: "-（으）ㄴ 후에 = ……之后。" }
+        ]
+      }
+    ]
+  },
+
+  /* ========================= 7과 ========================= */
+  {
+    id: 7,
+    no: "7과",
+    title: "길 찾기",
+    cn: "问路",
+    en: "Getting Directions",
+    desc: "问路和指路：怎么走、多久、换乘、在哪一站下车。",
+    words: [
+      { ko: "지하도", cn: "地下通道", en: "underpass" },
+      { ko: "신호등", cn: "红绿灯", en: "traffic light" },
+      { ko: "횡단보도", cn: "人行横道", en: "crosswalk" },
+      { ko: "사거리", cn: "十字路口", en: "intersection" },
+      { ko: "육교", cn: "天桥", en: "pedestrian overpass" },
+      { ko: "직진하다", cn: "直行", en: "to go straight" },
+      { ko: "좌회전하다", cn: "左转", en: "to make a left turn" },
+      { ko: "우회전하다", cn: "右转", en: "to make a right turn" },
+      { ko: "유턴하다", cn: "掉头", en: "to make a U-turn" },
+      { ko: "지나다", cn: "经过", en: "to pass" },
+      { ko: "세우다", cn: "停", en: "to stop" },
+      { ko: "오래", cn: "久", en: "a long time" },
+      { ko: "걸어가다", cn: "走路", en: "to walk" },
+      { ko: "(요금이) 나오다", cn: "(费用)出来", en: "(the fare) to come out" },
+      { ko: "빠르다", cn: "快", en: "to be fast" },
+      { ko: "기사", cn: "司机", en: "driver" },
+      { ko: "출근", cn: "上班", en: "going to work" },
+      { ko: "쪽", cn: "边", en: "way" },
+      { ko: "보이다", cn: "看见", en: "to be seen" },
+      { ko: "출퇴근", cn: "上下班", en: "commuting" },
+      { ko: "사당역", cn: "舍堂站", en: "Sadang Station" },
+      { ko: "공사하다", cn: "施工", en: "to be under construction" },
+      { ko: "베이징", cn: "北京", en: "Beijing" },
+      { ko: "왼쪽으로 돌아가다", cn: "向左绕行", en: "to make a detour to the left" },
+      { ko: "오른쪽으로 돌아가다", cn: "向右绕行", en: "to make a detour to the right" },
+      { ko: "쭉 가다", cn: "一直走", en: "to keep straight" },
+      { ko: "건너다", cn: "过", en: "to cross" },
+      { ko: "출구", cn: "出口", en: "exit" },
+      { ko: "입구", cn: "入口", en: "entrance" },
+      { ko: "주차장", cn: "停车场", en: "parking lot" },
+      { ko: "맞은편", cn: "对面", en: "other side" },
+      { ko: "호선", cn: "号线", en: "subway line" },
+      { ko: "자동차", cn: "汽车", en: "car" },
+      { ko: "한남대교", cn: "汉南大桥", en: "Hannam Bridge" },
+      { ko: "방향", cn: "方向", en: "direction" },
+      { ko: "자리", cn: "位置", en: "space" },
+      { ko: "지하", cn: "地下", en: "underground" },
+      { ko: "아파트", cn: "公寓", en: "condo / apartment" },
+      { ko: "지도", cn: "地图", en: "map" },
+      { ko: "올리다", cn: "上传", en: "to upload" },
+      { ko: "경찰서", cn: "警察局", en: "police station" },
+      { ko: "물건", cn: "东西", en: "item" },
+      { ko: "거리", cn: "街道", en: "street" },
+      { ko: "세탁소", cn: "干洗店", en: "dry cleaner" },
+      { ko: "머리를 하다", cn: "做头发", en: "to do one’s hair" },
+      { ko: "교통 약자 배려석", cn: "老弱病残孕专座", en: "priority seats" }
+    ],
+    grammar: [
+      {
+        id: "g7-1",
+        title: "V/Adj-(으)ㄹ까요?",
+        cn: "会……吗？",
+        form: "동사·형용사 + -(으)ㄹ까요?",
+        summary: "一边推测一边问，「会……吗？」。也用在征求对方意见时。",
+        points: [
+          "有收音 → -을까요?，没有收音 → -ㄹ까요?：먹다 → 먹을까요?，싸다 → 쌀까요?。",
+          "「ㄹ」收音脱落。",
+          "过去推测用 -았을까요?/었을까요?；名词用「일까요?」。"
+        ],
+        examples: [
+          { ko: "지금 출발하면 수업 시간에 늦을까요?", cn: "现在出发上课会迟到吗？" },
+          { ko: "내일도 날씨가 더울까요?", cn: "明天也会热吗？" },
+          { ko: "가: 저 사람이 학생일까요? 나: 아니요. 선생님일 거예요.", cn: "那个人是学生吗？不是，应该是老师。" }
+        ],
+        tip: "问别人意见时句尾升调；自己已经知道答案就别用，显得奇怪。",
+        quizzes: [
+          { q: "지금 출발하면 늦___?", options: ["을까요", "ㄹ까요", "은까요", "는까요"], answer: "을까요", why: "늦다 有收音 → -을까요?" },
+          { q: "내일도 날씨가 ___?", options: ["더울까요", "더울까요", "덥을까요", "더운까요"], answer: "더울까요", why: "덥다 → 더우- + -ㄹ까요?。" },
+          { q: "“저 사람이 학생일까요?” 的意思是？", options: ["那个人是学生吗？", "那个人不是学生。", "那个人一定是学生。", "那个人是学生的朋友。"], answer: "那个人是学生吗？", why: "名词 + 일까요? 表示推测性提问。" }
+        ]
+      },
+      {
+        id: "g7-2",
+        title: "V/Adj-(으)ㄹ 것 같다, N일 것 같다",
+        cn: "好像会……",
+        form: "동사·형용사 + -(으)ㄹ 것 같다 / 명사 + 일 것 같다",
+        summary: "根据各种情况推测将来或不确定的事，「好像会……」。",
+        points: [
+          "有收音 → -을 것 같다，没有收音 → -ㄹ 것 같다：먹다 → 먹을 것 같다，싸다 → 쌀 것 같다。",
+          "「ㄹ」收音脱落。",
+          "名词 → 일 것 같다；过去 → -았을/었을 것 같다。"
+        ],
+        examples: [
+          { ko: "그 옷이 좀 작을 것 같아요.", cn: "那件衣服好像有点小。" },
+          { ko: "가방이 무거울 것 같아요.", cn: "包好像很重。" },
+          { ko: "가: 지금 길이 복잡할까요? 나: 네. 비가 와서 길이 막힐 것 같아요.", cn: "现在路上堵吗？嗯，下雨了，好像会堵。" }
+        ],
+        tip: "「-（으）ㄹ 것 같다」偏推测将来，「-는 것 같다」偏推测现在。",
+        quizzes: [
+          { q: "그 옷이 좀 ___ 것 같아요.", options: ["작을", "작은", "작는", "작고"], answer: "작을", why: "推测将来用 -（으）ㄹ 것 같다：작- 有收音 → 작을。" },
+          { q: "가방이 많이 ___ 것 같아요.", options: ["무거울", "무거운", "무겁을", "무거는"], answer: "무거울", why: "무겁다 → 무거우- + -ㄹ 것 같다。" },
+          { q: "“비가 와서 길이 막힐 것 같아요.” 的意思是？", options: ["下雨了，好像会堵车。", "下雨了，路上不堵。", "没下雨，会堵车。", "下雨了，我走路。"], answer: "下雨了，好像会堵车。", why: "막힐 것 같다 = 好像会堵。" }
+        ]
+      },
+      {
+        id: "g7-3",
+        title: "V-는지 알다/모르다, N인지 알다/모르다",
+        cn: "知不知道……",
+        form: "동사 + -는지 알다/모르다 / 명사 + 인지 알다/모르다",
+        summary: "表示知不知道某个事实或方法。常和 누구、언제、무엇、어디、왜 这些疑问词一起用。",
+        points: [
+          "动词 + -는지 알다：먹다 → 먹는지 알다，가다 → 가는지 알다。",
+          "名词 + 인지 알다：무엇 → 무엇인지 알다，어디 → 어디인지 알다。",
+          "「ㄹ」收音脱落：살다 → 사는지 알다。"
+        ],
+        examples: [
+          { ko: "비행기가 몇 시에 도착하는지 아세요?", cn: "知道飞机几点到吗？" },
+          { ko: "저는 김밥을 어떻게 만드는지 몰라요.", cn: "我不知道紫菜包饭怎么做。" },
+          { ko: "가: 낫쿤 씨 생일이 며칠인지 알아요? 나: 저도 모르겠어요.", cn: "知道纳坤生日几号吗？我也不知道。" }
+        ],
+        tip: "问「知不知道」用「-는지 알다/모르다」；问「会不会」用「-（으）ㄹ 줄 알다」。",
+        quizzes: [
+          { q: "비행기가 몇 시에 ___ 아세요?", options: ["도착하는지", "도착한지", "도착할지", "도착해지"], answer: "도착하는지", why: "동사 + -는지 알다。" },
+          { q: "생일이 ___ 알아요?", options: ["며칠인지", "며칠는지", "며칠을지", "며칠해지"], answer: "며칠인지", why: "名词 + 인지 알다。" },
+          { q: "“김밥을 어떻게 만드는지 몰라요.” 的意思是？", options: ["我不知道紫菜包饭怎么做。", "我会做紫菜包饭。", "我想吃紫菜包饭。", "我做过一次紫菜包饭。"], answer: "我不知道紫菜包饭怎么做。", why: "-는지 모르다 = 不知道怎么做。" }
+        ]
+      },
+      {
+        id: "g7-4",
+        title: "V-다가",
+        cn: "做着做着……",
+        form: "동사 + -다가",
+        summary: "表示正在做某个动作时，中途换成别的动作，「……着……着就……」。",
+        points: [
+          "动词词干 + -다가，形态不变：먹다 → 먹다가，자다 → 자다가。",
+          "前后分句的主语必须相同。",
+          "突然发生的外部变化也能用：비가 오다가 눈이 왔어요。"
+        ],
+        examples: [
+          { ko: "밥을 먹다가 전화를 받았어요.", cn: "吃着饭接了电话。" },
+          { ko: "어젯밤에 숙제를 하다가 너무 피곤해서 잤어요.", cn: "昨晚做作业做着太累就睡了。" },
+          { ko: "가: 은행이 어디에 있어요? 나: 쭉 가다가 오른쪽으로 돌아가세요.", cn: "银行在哪？一直走然后往右转。" }
+        ],
+        tip: "前后主语不同时不能用 -다가；要说「제가 드라마를 보다가 친구가 왔어요」是错的。",
+        quizzes: [
+          { q: "밥을 ___ 전화를 받았어요.", options: ["먹다가", "먹어다가", "먹은다가", "먹는다가"], answer: "먹다가", why: "동사 + -다가，形态不变。" },
+          { q: "쭉 ___ 오른쪽으로 돌아가세요.", options: ["가다가", "가서", "가면", "가고"], answer: "가다가", why: "-다가 表示中途转换动作。" },
+          { q: "“숙제를 하다가 너무 피곤해서 잤어요.” 的意思是？", options: ["做作业做着太累就睡了。", "做完作业才睡。", "睡醒之后做作业。", "太累所以没做作业。"], answer: "做作业做着太累就睡了。", why: "-다가 表示动作中途转换。" }
+        ]
+      }
+    ]
+  },
+
+  /* ========================= 8과 ========================= */
+  {
+    id: 8,
+    no: "8과",
+    title: "모임",
+    cn: "聚会",
+    en: "Gathering",
+    desc: "聚会与庆祝：发邀请、准备吃的、送礼、拍照。",
+    words: [
+      { ko: "이사하다", cn: "搬家", en: "to move" },
+      { ko: "환영하다", cn: "欢迎", en: "to welcome" },
+      { ko: "떠나다", cn: "离开", en: "to leave" },
+      { ko: "집들이", cn: "乔迁宴", en: "housewarming party" },
+      { ko: "환영회", cn: "欢迎会", en: "welcoming party" },
+      { ko: "송별회", cn: "欢送会", en: "farewell party" },
+      { ko: "날짜", cn: "日期", en: "date" },
+      { ko: "장소", cn: "场所", en: "location" },
+      { ko: "정하다", cn: "决定", en: "to determine" },
+      { ko: "모이다", cn: "聚集", en: "to gather" },
+      { ko: "학원", cn: "辅导班", en: "academy" },
+      { ko: "케이팝", cn: "韩国流行音乐", en: "K-pop" },
+      { ko: "댄스", cn: "舞蹈", en: "dance" },
+      { ko: "세제", cn: "洗涤剂", en: "laundry detergent" },
+      { ko: "새집", cn: "新家", en: "new house" },
+      { ko: "초대장을 쓰다", cn: "写请帖", en: "to write an invitation" },
+      { ko: "장을 보다", cn: "买菜", en: "to go grocery shopping" },
+      { ko: "방을 장식하다", cn: "装饰房间", en: "to decorate the room" },
+      { ko: "선물을 고르다", cn: "选礼物", en: "to choose a gift" },
+      { ko: "가져가다 / 가져오다", cn: "带去 / 带来", en: "to take / bring" },
+      { ko: "간식", cn: "零食", en: "snacks" },
+      { ko: "음료", cn: "饮料", en: "beverage" },
+      { ko: "풍선", cn: "气球", en: "balloon" },
+      { ko: "초", cn: "蜡烛", en: "candle" },
+      { ko: "촛불을 켜다", cn: "点燃蜡烛", en: "to light the candles" },
+      { ko: "촛불을 끄다", cn: "吹灭蜡烛", en: "to blow out the candles" },
+      { ko: "케이크를 자르다", cn: "切蛋糕", en: "to cut the cake" },
+      { ko: "선물을 풀다", cn: "拆礼物", en: "to open the gift" },
+      { ko: "박수를 치다", cn: "鼓掌", en: "to clap" },
+      { ko: "일이 생기다", cn: "有事", en: "to have something come up" },
+      { ko: "아마", cn: "可能", en: "probably" },
+      { ko: "메모하다", cn: "记笔记", en: "to write down notes" },
+      { ko: "부탁하다", cn: "拜托", en: "to ask a favor" },
+      { ko: "미리", cn: "提前", en: "in advance" },
+      { ko: "곧", cn: "马上", en: "soon" },
+      { ko: "연말", cn: "年底", en: "end of the year" },
+      { ko: "과자", cn: "饼干", en: "cracker(s)" },
+      { ko: "식사비", cn: "餐费", en: "meal expense" },
+      { ko: "각자", cn: "各自", en: "separately" }
+    ],
+    grammar: [
+      {
+        id: "g8-1",
+        title: "V-기로 하다",
+        cn: "决定 · 约定",
+        form: "동사 + -기로 하다",
+        summary: "表示决定或约定做某事，「决定……」「约好……」。",
+        points: [
+          "动词词干 + -기로 하다，形态不变：먹다 → 먹기로 하다，가다 → 가기로 하다。",
+          "前面不能加「았/었」：시작했기로 ×。",
+          "过去的决定就说「-기로 했어요」。"
+        ],
+        examples: [
+          { ko: "오늘부터 담배를 끊기로 했어요.", cn: "决定从今天开始戒烟。" },
+          { ko: "이번 주말에 친구들과 여행 가기로 했어요.", cn: "约好这周末和朋友去旅行。" },
+          { ko: "가: 축제에 뭐 할 거예요? 나: 고향에 가서 가족들을 만나기로 했어요.", cn: "庆典要做什么？决定回老家见家人。" }
+        ],
+        tip: "-기로 하다 前面永远是基本形，说「약속했어요」也没问题，但形态别加时制。",
+        quizzes: [
+          { q: "오늘부터 담배를 ___.", options: ["끊기로 했어요", "끊었기로 했어요", "끊을기로 했어요", "끊는기로 했어요"], answer: "끊기로 했어요", why: "동사 + -기로 하다，不加时制。" },
+          { q: "이번 주말에 친구들과 여행 ___ 했어요.", options: ["가기로", "간기로", "갈기로", "가는기로"], answer: "가기로", why: "가- + -기로 하다。" },
+          { q: "“고향에 가서 가족들을 만나기로 했어요.” 的意思是？", options: ["决定回老家见家人。", "已经回过老家了。", "不想回老家。", "和家人在老家住。"], answer: "决定回老家见家人。", why: "-기로 하다 = 决定做。" }
+        ]
+      },
+      {
+        id: "g8-2",
+        title: "V-(으)ㄹ까 하다",
+        cn: "打算 · 想着",
+        form: "동사 + -(으)ㄹ까 하다",
+        summary: "表示心里有个想法、打算，还没最终定下来，「想着要不要……」。",
+        points: [
+          "有收音 → -을까 하다，没有收音 → -ㄹ까 하다：먹다 → 먹을까 하다，가다 → 갈까 하다。",
+          "「ㄹ」收音脱落。",
+          "比「-（으）려고 하다」更轻，还没拍板。"
+        ],
+        examples: [
+          { ko: "주말에 집에서 쉬면서 책을 읽을까 해요.", cn: "周末想在家休息看看书。" },
+          { ko: "오후에 쇼핑하러 백화점에 갈까 해요.", cn: "下午想着去百货店逛街。" },
+          { ko: "가: 오늘 뭐 먹을 거예요? 나: 매운 걸 먹고 싶어서 떡볶이를 만들까 해요.", cn: "今天吃什么？想吃辣的，想着做个炒年糕。" }
+        ],
+        tip: "想好了、已经定下来，用 -기로 하다；只是有个念头，用 -（으）ㄹ까 하다。",
+        quizzes: [
+          { q: "주말에 책을 ___ 해요.", options: ["읽을까", "읽을 거까", "읽는까", "읽고까"], answer: "읽을까", why: "읽- 有收音 → -을까 하다。" },
+          { q: "오후에 백화점에 ___ 해요.", options: ["갈까", "가을까", "갈을까", "가까"], answer: "갈까", why: "가- 没有收音 → -ㄹ까 하다。" },
+          { q: "“떡볶이를 만들까 해요.” 的意思是？", options: ["想着做个炒年糕。", "已经在做炒年糕了。", "做好了炒年糕。", "不想做炒年糕。"], answer: "想着做个炒年糕。", why: "-（으）ㄹ까 하다 表示还没定下来的打算。" }
+        ]
+      },
+      {
+        id: "g8-3",
+        title: "V-(으)ㄹ 명사",
+        cn: "要……的",
+        form: "동사 + -(으)ㄹ + 명사",
+        summary: "动词的将来定语形，修饰名词，表示还没发生、或者不确定的事。",
+        points: [
+          "有收音 → -을，没有收音 → -ㄹ：먹다 → 먹을，가다 → 갈。",
+          "「ㄹ」收音脱落。",
+          "和过去的 -（으）ㄴ、现在的 -는 对应。"
+        ],
+        examples: [
+          { ko: "냉장고에 먹을 게 없어요.", cn: "冰箱里没有能吃的东西。" },
+          { ko: "지난 주말에 아르바이트를 해야 해서 공부할 시간이 없었어요.", cn: "上周末要打工，没时间学习。" },
+          { ko: "가: 왜 안 들어가고 여기 있어요? 나: 지금 식당에 사람이 많아서 앉을 자리가 없어요.", cn: "怎么不进去待在这儿？食堂人多，没有坐的地方。" }
+        ],
+        tip: "「먹을 것」「앉을 자리」「할 시간」都是这个用法，记住这三个组合就够用。",
+        quizzes: [
+          { q: "냉장고에 ___ 게 없어요.", options: ["먹을", "먹은", "먹는", "먹고"], answer: "먹을", why: "推测将来 / 还没发生 → -을：먹- 有收音。" },
+          { q: "공부___ 시간이 없었어요.", options: ["할", "한", "하는", "하고"], answer: "할", why: "하- 没有收音 → -ㄹ：할 시간。" },
+          { q: "“앉을 자리가 없어요.” 的意思是？", options: ["没有坐的地方。", "已经坐下了。", "这里有座位。", "我站着等。"], answer: "没有坐的地方。", why: "앉을 자리 = 要坐的位置。" }
+        ]
+      },
+      {
+        id: "g8-4",
+        title: "V/Adj-(으)ㄹ 테니까",
+        cn: "因为我会……",
+        form: "동사·형용사 + -(으)ㄹ 테니까",
+        summary: "表示说话人的意志或强烈的推测，作为后面内容的理由，「我会……所以……」。",
+        points: [
+          "有收音 → -을 테니까，没有收音 → -ㄹ 테니까：먹다 → 먹을 테니까，가다 → 갈 테니까。",
+          "「ㄹ」收音脱落。",
+          "后面常接命令、请求。"
+        ],
+        examples: [
+          { ko: "제가 방을 닦을 테니까 책장 정리를 해 주세요.", cn: "我来擦房间，你整理书架吧。" },
+          { ko: "출근 시간이라서 길이 복잡할 테니까 지하철을 타세요.", cn: "上班时间路上会堵，坐地铁吧。" },
+          { ko: "가: 비가 올 것 같아요. 그런데 우산이 없어요. 나: 제가 빌려줄 테니까 걱정하지 마세요.", cn: "好像要下雨，可我没伞。我借你，别担心。" }
+        ],
+        tip: "-（으）ㄹ 테니까 前半是「我来做 / 大概会」，后半是请对方配合的事。",
+        quizzes: [
+          { q: "제가 방을 ___ 책장 정리를 해 주세요.", options: ["닦을 테니까", "닦은 테니까", "닦는 테니까", "닦고 테니까"], answer: "닦을 테니까", why: "意志推测用 -（으）ㄹ 테니까：닦- 有收音 → 닦을。" },
+          { q: "길이 ___ 지하철을 타세요.", options: ["복잡할 테니까", "복잡한 테니까", "복잡는 테니까", "복잡을 테니까"], answer: "복잡할 테니까", why: "복잡하- 没有收音 → -ㄹ 테니까。" },
+          { q: "“제가 빌려줄 테니까 걱정하지 마세요.” 的意思是？", options: ["我借给你，别担心。", "你借给我，别担心。", "我没有伞。", "雨已经停了。"], answer: "我借给你，别担心。", why: "-（으）ㄹ 테니까 表示自己会做，让对方安心。" }
+        ]
+      }
+    ]
+  },
+
+  /* ========================= 9과 ========================= */
+  {
+    id: 9,
+    no: "9과",
+    title: "건강한 생활",
+    cn: "健康生活",
+    en: "Healthy Life",
+    desc: "身体不舒服：症状、吃药、看医生、给建议。",
+    words: [
+      { ko: "입맛이 없다", cn: "没有胃口", en: "to not have an appetite" },
+      { ko: "잠을 잘 못 자다", cn: "睡不好觉", en: "to have trouble sleeping" },
+      { ko: "기운이 없다", cn: "没有力气", en: "to be lethargic" },
+      { ko: "머리가 빠지다", cn: "掉头发", en: "to lose one’s hair" },
+      { ko: "살이 찌다", cn: "长胖", en: "to gain weight" },
+      { ko: "살이 빠지다", cn: "减肥", en: "to lose weight" },
+      { ko: "소화제", cn: "消化药", en: "indigestion medicine" },
+      { ko: "감기약", cn: "感冒药", en: "cold medicine" },
+      { ko: "두통약", cn: "头痛药", en: "headache medicine" },
+      { ko: "연고", cn: "药膏", en: "ointment" },
+      { ko: "안약", cn: "眼药水", en: "eye drops" },
+      { ko: "파스", cn: "膏药", en: "pain relieving patch" },
+      { ko: "반창고", cn: "创可贴", en: "band-aid" },
+      { ko: "바르다", cn: "涂", en: "to apply" },
+      { ko: "자꾸", cn: "总是", en: "frequently" },
+      { ko: "샴푸", cn: "洗发水", en: "shampoo" },
+      { ko: "안 그래도", cn: "其实", en: "actually" },
+      { ko: "약사", cn: "药剂师", en: "pharmacist" },
+      { ko: "식후", cn: "饭后", en: "after meals" },
+      { ko: "손가락", cn: "手指", en: "finger" },
+      { ko: "피가 나다", cn: "流血", en: "to bleed" },
+      { ko: "머리를 말리다", cn: "吹头发", en: "to dry one’s hair" },
+      { ko: "치료를 받다", cn: "接受治疗", en: "to receive treatment" },
+      { ko: "내과", cn: "内科", en: "internal medicine" },
+      { ko: "피부과", cn: "皮肤科", en: "dermatologist" },
+      { ko: "치과", cn: "牙科", en: "dentist" },
+      { ko: "소화가 안 되다", cn: "消化不良", en: "to have indigestion" },
+      { ko: "배탈이 나다", cn: "闹肚子", en: "to have an upset stomach" },
+      { ko: "토하다", cn: "吐", en: "to vomit" },
+      { ko: "다치다", cn: "受伤", en: "to get hurt" },
+      { ko: "뭐가 나다", cn: "起东西", en: "to have a rash" },
+      { ko: "이비인후과", cn: "耳鼻喉科", en: "otolaryngology" },
+      { ko: "정형외과", cn: "骨科", en: "orthopedics" },
+      { ko: "안과", cn: "眼科", en: "ophthalmology" },
+      { ko: "붓다", cn: "肿", en: "to be swollen" },
+      { ko: "어지럽다", cn: "头晕", en: "to be dizzy" },
+      { ko: "눈이 잘 안 보이다", cn: "看不清楚", en: "to not see very well" },
+      { ko: "온라인", cn: "在线", en: "online" },
+      { ko: "상담", cn: "咨询", en: "consultation" },
+      { ko: "제목", cn: "题目", en: "title" },
+      { ko: "증상", cn: "症状", en: "symptom" },
+      { ko: "비타민", cn: "维生素", en: "vitamin" },
+      { ko: "조언을 듣다", cn: "听取建议", en: "to take advice" },
+      { ko: "개인", cn: "个人", en: "personal" },
+      { ko: "무리하다", cn: "勉强", en: "to overdo oneself" }
+    ],
+    grammar: [
+      {
+        id: "g9-1",
+        title: "Adj-아/어 보이다",
+        cn: "看起来……",
+        form: "형용사 + -아/어 보이다",
+        summary: "看到某个对象后做出的判断或印象，「看起来……」。",
+        points: [
+          "ㅏ/ㅗ → -아 보이다：작다 → 작아 보이다。",
+          "其他元音 → -어 보이다：맛있다 → 맛있어 보이다。",
+          "하다 → 해 보이다：깨끗하다 → 깨끗해 보이다。"
+        ],
+        examples: [
+          { ko: "마리 씨는 오늘 기분이 좋아 보여요.", cn: "玛丽今天看起来心情很好。" },
+          { ko: "가방이 많이 무거워 보여요.", cn: "包看起来好重。" },
+          { ko: "가: 다니엘 씨의 나이를 알아요? 나: 아니요. 그런데 별로 나이가 많아 보이지 않아요.", cn: "知道丹尼尔的年龄吗？不知道，但看起来年纪不大。" }
+        ],
+        tip: "「-아/어 보이다」是眼睛看到的印象；「것 같다」是推测，语气更不确定。",
+        quizzes: [
+          { q: "가방이 많이 ___ 보여요.", options: ["무거워", "무겁어", "무거어", "무거해"], answer: "무거워", why: "무겁다 → 무거워 + 보이다。" },
+          { q: "마리 씨는 오늘 기분이 ___ 보여요.", options: ["좋아", "좋어", "좋해", "좋으"], answer: "좋아", why: "좋다 词干元音是 ㅗ → -아 보이다。" },
+          { q: "“별로 나이가 많아 보이지 않아요.” 的意思是？", options: ["看起来年纪不大。", "看起来年纪很大。", "不知道年龄。", "年龄一定很小。"], answer: "看起来年纪不大。", why: "-아 보이지 않다 = 看起来不……。" }
+        ]
+      },
+      {
+        id: "g9-2",
+        title: "V-는 게 어때요?",
+        cn: "……怎么样？",
+        form: "동사 + -는 게 어때요?",
+        summary: "给对方提建议，「做……怎么样？」。",
+        points: [
+          "动词 + -는 게 어때요?：먹다 → 먹는 게 어때요?，가다 → 가는 게 어때요?。",
+          "「ㄹ」收音脱落：살다 → 사는 게 어때요?。",
+          "-는 게 = -는 것이 的缩写。"
+        ],
+        examples: [
+          { ko: "시간이 없으니까 택시를 타는 게 어때요?", cn: "没时间，打车怎么样？" },
+          { ko: "안 쓰는 그릇은 파는 게 어때요?", cn: "不用的碗卖掉怎么样？" },
+          { ko: "가: 저는 매운 음식을 잘 못 먹어요. 나: 그럼 삼겹살을 먹는 게 어때요?", cn: "我吃不了太辣的。那吃五花肉怎么样？" }
+        ],
+        tip: "「-는 게 어때요?」比「-（으）세요」更客气，是商量不是命令。",
+        quizzes: [
+          { q: "시간이 없으니까 택시를 ___?", options: ["타는 게 어때요", "탄 게 어때요", "탈 게 어때요", "타고 게 어때요"], answer: "타는 게 어때요", why: "동사 + -는 게 어때요?：타- + -는 게。" },
+          { q: "안 쓰는 그릇은 ___?", options: ["파는 게 어때요", "판 게 어때요", "팔 게 어때요", "파고 게 어때요"], answer: "파는 게 어때요", why: "팔다 → 파는 게 어때요?（ㄹ 收音脱落）。" },
+          { q: "“삼겹살을 먹는 게 어때요?” 的意思是？", options: ["吃五花肉怎么样？", "五花肉已经吃完了。", "我不吃五花肉。", "五花肉太贵了。"], answer: "吃五花肉怎么样？", why: "-는 게 어때요? 是在提建议。" }
+        ]
+      },
+      {
+        id: "g9-3",
+        title: "'ㅅ' 불규칙",
+        cn: "ㅅ 不规则",
+        form: "ㅅ 收音 + 元音词尾 → ㅅ 脱落",
+        summary: "词干以 ㅅ 收尾的动词、形容词，遇到元音开头的词尾时 ㅅ 脱落。",
+        points: [
+          "낫다（痊愈）→ 나아요 / 나았어요 / 나을 거예요。",
+          "붓다（肿）→ 부어요，젓다（搅拌）→ 저어요。",
+          "잇다（连接）→ 이어요。"
+        ],
+        examples: [
+          { ko: "가: 감기 다 나았어요? 나: 네. 이제 괜찮아요.", cn: "感冒好了吗？嗯，现在没事了。" },
+          { ko: "의사: 약을 먹고 자면 나을 거예요.", cn: "医生：吃了药睡一觉就会好。" },
+          { ko: "가: 몸이 좀 어떠세요? 나: 아침에 약을 먹고 나서 지금은 나아졌어요.", cn: "身体怎么样？早上吃了药，现在好多了。" }
+        ],
+        tip: "벗다、씻다、웃다 是规则活用：벗어요、씻어요、웃어요，不跟着 ㅅ 脱落。",
+        quizzes: [
+          { q: "감기 다 ___?", options: ["나았어요", "낫았어요", "나봤어요", "낫었어요"], answer: "나았어요", why: "낫다 是 ㅅ 不规则：낫- + -았어요 → 나았어요。" },
+          { q: "약을 먹고 자면 ___ 거예요.", options: ["나을", "낫을", "나았을", "낫겠"], answer: "나을", why: "ㅅ 脱落 + -（으）ㄹ 거예요 → 나을 거예요。" },
+          { q: "“지금은 나아졌어요.” 的意思是？", options: ["现在好多了。", "现在更严重了。", "现在还在生病。", "现在去医院了。"], answer: "现在好多了。", why: "낫다 → 나아지다 = 好转。" }
+        ]
+      },
+      {
+        id: "g9-4",
+        title: "V-(으)ㄴ 것 같다",
+        cn: "好像……过",
+        form: "동사 + -(으)ㄴ 것 같다",
+        summary: "根据各种情况推测过去发生过的事，「好像……了」。",
+        points: [
+          "有收音 → -은 것 같다，没有收音 → -ㄴ 것 같다：먹다 → 먹은 것 같다，자다 → 잔 것 같다。",
+          "「ㄹ」收音脱落：만들다 → 만든 것 같다。",
+          "现在的推测用 -는 것 같다，将来的用 -（으）ㄹ 것 같다。"
+        ],
+        examples: [
+          { ko: "그 책을 전에 읽은 것 같아요.", cn: "这本书好像以前读过。" },
+          { ko: "어제 파티에 사람이 많이 온 것 같아요.", cn: "昨天派对好像来了很多人。" },
+          { ko: "가: 나나 씨가 오늘 기분이 좋아 보이네요. 나: 저도 봤어요. 시험을 잘 본 것 같아요.", cn: "娜娜今天看起来心情很好。我也看到了，好像考试考得不错。" }
+        ],
+        tip: "三个时制要分清：먹는 것 같다（现在）/ 먹은 것 같다（过去）/ 먹을 것 같다（将来）。",
+        quizzes: [
+          { q: "그 책을 전에 ___ 것 같아요.", options: ["읽은", "읽는", "읽을", "읽고"], answer: "읽은", why: "过去推测：읽- 有收音 → -은 것 같다。" },
+          { q: "어제 파티에 사람이 많이 ___ 것 같아요.", options: ["온", "오는", "올", "오고"], answer: "온", why: "오- 没有收音 → -ㄴ 것 같다。" },
+          { q: "“시험을 잘 본 것 같아요.” 的意思是？", options: ["好像考试考得不错。", "考试一定考砸了。", "还没考试。", "考试很简单。"], answer: "好像考试考得不错。", why: "-（으）ㄴ 것 같다 表示对过去的推测。" }
+        ]
+      }
+    ]
+  }
+
+];
+
+/* 首页每日一句 */
+const DAILY_SENTENCE = {
+  ko: "오늘도 한국어 공부, 화이팅!",
+  cn: "今天也一起学韩语，加油！"
+};
+
+</script>
+  <script>
+/* ============================================================
+   서울대 한국어 2A · 学习 App
+   单词闪卡 / 语法卡片 / 小测验 / 学习进度
+   ============================================================ */
+(function () {
+  "use strict";
+
+  const KEY = "snuk2a.v2";
+  const $ = (s, r) => (r || document).querySelector(s);
+  const esc = (s) =>
+    String(s).replace(/[&<>"']/g, (c) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[c]));
+
+  /* ---------------- 状态 ---------------- */
+  const defState = () => ({
+    tab: "home",
+    lessonId: 1,
+    grammarId: null,
+    wordFilter: "all",
+    wordIdx: 0,
+    status: {},      // wordKey -> 'known' | 'review'
+    seen: {},        // grammarId -> true
+    best: {},        // lessonId -> score
+    xp: 0,
+    streak: 0,
+    lastDay: "",
+    dailyDate: "",
+    dailyCount: 0,
+    tts: "auto"
+  });
+
+  let S = load();
+  let Q = null;          // 当前测验
+  let scrollMem = {};
+  let currentKey = "";
+  let booted = false;
+
+  function load() {
+    try {
+      return Object.assign(defState(), JSON.parse(localStorage.getItem(KEY) || "{}"));
+    } catch (e) {
+      return defState();
+    }
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+  }
+
+  const pad = (n) => String(n).padStart(2, "0");
+  function todayStr() {
+    const d = new Date();
+    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  }
+  function dayDiff(a, b) {
+    const p = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d).getTime(); };
+    return Math.round((p(b) - p(a)) / 86400000);
+  }
+  function ensureDay() {
+    const t = todayStr();
+    if (S.dailyDate === t) return;
+    const diff = S.lastDay ? dayDiff(S.lastDay, t) : null;
+    S.streak = diff === 1 ? (S.streak || 0) + 1 : 1;
+    S.dailyDate = t;
+    S.lastDay = t;
+    S.dailyCount = 0;
+    save();
+  }
+
+  /* ---------------- 工具 ---------------- */
+  const lesson = (id) => LESSONS.find((l) => l.id === id) || LESSONS[0];
+  const totalWords = LESSONS.reduce((n, l) => n + l.words.length, 0);
+  const totalGrammar = LESSONS.reduce((n, l) => n + l.grammar.length, 0);
+
+  function knownCount(l) {
+    return l.words.filter((w, i) => S.status["w-" + l.id + "-" + i] === "known").length;
+  }
+  function reviewCount(l) {
+    return l.words.filter((w, i) => S.status["w-" + l.id + "-" + i] === "review").length;
+  }
+  function allReview() {
+    return LESSONS.reduce((n, l) => n + reviewCount(l), 0);
+  }
+  function allKnown() {
+    return LESSONS.reduce((n, l) => n + knownCount(l), 0);
+  }
+  function shuffle(a) {
+    const r = a.slice();
+    for (let i = r.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [r[i], r[j]] = [r[j], r[i]];
+    }
+    return r;
+  }
+  const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
+
+  /* ---------------- 发音 TTS ---------------- */
+  /* ---------------- 发音引擎 ----------------
+     1) 优先系统语音（离线、音质好，前提是装了韩语语音包）
+     2) 没有韩语声音 / 900ms 没响 / 报错 → 自动切在线音频（有道，国内可直连）
+     3) 两条路都不通 → 明确提示，不再静默失败
+  -------------------------------------------------------- */
+  const TTS = {
+    voices: [],
+    onlineCache: new Map(),
+    token: 0,
+    lastEngine: ""
+  };
+
+  function refreshVoices() {
+    if (!("speechSynthesis" in window)) return TTS.voices;
+    const vs = speechSynthesis.getVoices() || [];
+    const before = TTS.voices.length;
+    if (vs.length) TTS.voices = vs;
+    // 声音列表是异步加载的：加载完如果正停在“我的”页，重画一次状态
+    if (booted && vs.length !== before && S.tab === "me" && !S.grammarId) {
+      try { render(); } catch (e) {}
+    }
+    return TTS.voices;
+  }
+  if ("speechSynthesis" in window) {
+    refreshVoices();
+    speechSynthesis.addEventListener("voiceschanged", refreshVoices);
+    // 有些浏览器首次加载时声音列表是空的，稍后再取一次
+    setTimeout(refreshVoices, 400);
+    setTimeout(refreshVoices, 1500);
+  }
+
+  /* 挑一个韩语声音：本地优先 → 自然音色 → 任意韩语 */
+  function pickKoreanVoice() {
+    const vs = refreshVoices();
+    const ko = vs.filter((v) => /^ko([-_]|$)/i.test(v.lang || ""));
+    if (!ko.length) return null;
+    return (
+      ko.find((v) => v.localService) ||
+      ko.find((v) => /natural/i.test(v.name)) ||
+      ko[0]
+    );
+  }
+  function koVoiceLabel() {
+    const v = pickKoreanVoice();
+    if (!v) return null;
+    const short = String(v.name || "")
+      .replace(/\s*Online\s*/i, " ")
+      .replace(/\s*\(Natural\)\s*/i, " ")
+      .replace(/\s*-\s*Korean.*$/i, "")
+      .replace(/\s*-.*$/, "")
+      .replace(/\s+/g, " ")
+      .trim();
+    return short + (v.localService ? "（可离线）" : "（需联网）");
+  }
+
+  function pulse(btn) {
+    if (!btn) return;
+    btn.classList.remove("is-wait");
+    btn.classList.add("is-on");
+    setTimeout(() => btn.classList.remove("is-on"), 700);
+  }
+  function waitState(btn) {
+    if (btn) btn.classList.add("is-wait");
+  }
+  function clearWait(btn) {
+    if (btn) btn.classList.remove("is-wait");
+  }
+
+  function toast(msg) {
+    let el = $("#toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "toast";
+      el.className = "toast";
+      (document.querySelector(".app") || document.body).appendChild(el);
+    }
+    el.textContent = msg;
+    el.classList.add("is-show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => el.classList.remove("is-show"), 3200);
+  }
+
+  /* 在线音频兜底 */
+  function playOnline(text, token, btn) {
+    if (token !== TTS.token) return;
+    if (text.replace(/\s/g, "").length > 12) {
+      clearWait(btn);
+      toast("这句太长，在线发音读不了；装上韩语语音包，整句和例句都能读");
+      return;
+    }
+    const url = "https://dict.youdao.com/dictvoice?audio=" + encodeURIComponent(text) + "&le=ko";
+    TTS.lastEngine = "online";
+    let a = TTS.onlineCache.get(text);
+    if (!a) {
+      a = new Audio(url);
+      a.preload = "auto";
+      TTS.onlineCache.set(text, a);
+    }
+    a.onplaying = () => pulse(btn);
+    setTimeout(() => clearWait(btn), 4000);
+    const fail = () => {
+      if (token !== TTS.token) return;
+      clearWait(btn);
+      toast("发音失败：当前没有网络，也没装韩语语音包");
+    };
+    a.onerror = fail;
+    try {
+      a.currentTime = 0;
+      const p = a.play();
+      if (p && typeof p.catch === "function") p.catch(fail);
+    } catch (e) {
+      fail();
+    }
+  }
+
+  /* 系统语音 */
+  let sysFail = 0;
+  function speakSystem(text, token, btn, voice) {
+    if (!("speechSynthesis" in window)) {
+      playOnline(text, token, btn);
+      return;
+    }
+    try { speechSynthesis.cancel(); } catch (e) {}
+    let started = false;
+    let settled = false;
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "ko-KR";
+    u.rate = 0.9;
+    u.pitch = 1;
+    if (voice) u.voice = voice;
+
+    const failover = () => {
+      if (settled || token !== TTS.token) return;
+      settled = true;
+      try { speechSynthesis.cancel(); } catch (e) {}
+      sysFail++;
+      if (S.tts === "auto" && sysFail >= 2) {
+        S.tts = "online";
+        save();
+        toast("系统语音不可用，已切换到在线发音");
+      }
+      playOnline(text, token, btn);
+    };
+
+    u.onstart = () => {
+      started = true;
+      TTS.lastEngine = "system";
+      pulse(btn);
+    };
+    u.onerror = (ev) => {
+      // 自己调用 cancel 造成的打断不算失败
+      if (ev && (ev.error === "interrupted" || ev.error === "canceled")) return;
+      if (!started) failover();
+    };
+    // 在线音色需要联网合成，启动会比本地语音慢，给的等待时间也更长
+    const grace = voice && voice.localService ? 800 : 2600;
+    setTimeout(() => {
+      if (!started) failover();
+    }, grace);
+    // 先 cancel 再 speak 之间留一点间隔，避免 Chromium 丢句
+    setTimeout(() => {
+      if (token !== TTS.token) return;
+      try { speechSynthesis.speak(u); } catch (e) { failover(); }
+    }, 40);
+  }
+
+  function speak(text, btn) {
+    if (!text) return;
+    const token = ++TTS.token;
+    waitState(btn);
+    const mode = S.tts || "auto";
+    if (mode === "online") { playOnline(text, token, btn); return; }
+    const voice = pickKoreanVoice();
+    if (!voice) {
+      if (mode === "system") { toast("没有找到韩语语音包，已改用在线发音"); }
+      playOnline(text, token, btn);
+      return;
+    }
+    speakSystem(text, token, btn, voice);
+  }
+
+  /* ---------------- 图标 ---------------- */
+  const svg = (d, extra) =>
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"' +
+    (extra || "") + ">" + d + "</svg>";
+
+  const ICON = {
+    home: svg('<path d="M4 10.6 12 4l8 6.6V19a1 1 0 0 1-1 1h-4.2v-5.6H9.2V20H5a1 1 0 0 1-1-1z"/>'),
+    words: svg('<rect x="3.4" y="5" width="17.2" height="14" rx="3.2"/><path d="M8 9.6h8M8 14h5"/>'),
+    grammar: svg('<path d="M5 5.6A1.6 1.6 0 0 1 6.6 4H12v16H6.6A1.6 1.6 0 0 1 5 18.4z"/><path d="M19 5.6A1.6 1.6 0 0 0 17.4 4H12v16h5.4a1.6 1.6 0 0 0 1.6-1.6z"/>'),
+    quiz: svg('<circle cx="12" cy="12" r="8.2"/><path d="m8.4 12.2 2.4 2.4 4.8-4.8"/>'),
+    me: svg('<circle cx="12" cy="8.4" r="3.6"/><path d="M5 19.6c1.2-3.5 3.9-5.1 7-5.1s5.8 1.6 7 5.1"/>'),
+    back: svg('<path d="M14.5 5.5 8 12l6.5 6.5"/>'),
+    chevron: svg('<path d="m9.5 5.5 6.5 6.5-6.5 6.5"/>'),
+    left: svg('<path d="M14.5 5.5 8 12l6.5 6.5"/>'),
+    right: svg('<path d="m9.5 5.5 6.5 6.5-6.5 6.5"/>'),
+    sound: svg('<path d="M11 5.5 6.8 9H4v6h2.8L11 18.5z"/><path d="M15 9.4a3.6 3.6 0 0 1 0 5.2"/><path d="M17.6 6.9a7.2 7.2 0 0 1 0 10.2"/>'),
+    book: svg('<path d="M4 6.2A2.2 2.2 0 0 1 6.2 4H19v14.6a2 2 0 0 0-2 2H6.2A2.2 2.2 0 0 1 4 18.4z"/><path d="M4 18.4A2.2 2.2 0 0 1 6.2 16.2H17"/>'),
+    pen: svg('<path d="M4.5 19.5h4l10-10a2.1 2.1 0 0 0-3-3l-10 10z"/><path d="m14.2 6.8 3 3"/>'),
+    target: svg('<circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/>'),
+    fire: svg('<path d="M12 3.5c2.6 3 4.6 4.9 4.6 8a4.6 4.6 0 1 1-9.2 0c0-2 1-3.4 2.2-4.6"/><path d="M12 20.5a2.6 2.6 0 0 0 2.6-2.6c0-1.6-1.3-2.4-2.6-4-1.3 1.6-2.6 2.4-2.6 4A2.6 2.6 0 0 0 12 20.5z"/>'),
+    trophy: svg('<path d="M8 4.5h8v4.2a4 4 0 0 1-8 0z"/><path d="M8 6H5.5a2.5 2.5 0 0 0 2.5 4.6M16 6h2.5a2.5 2.5 0 0 1-2.5 4.6"/><path d="M12 12.7v4.3M9 20h6"/>'),
+    refresh: svg('<path d="M4.5 12a7.5 7.5 0 0 1 12.8-5.3L20 9.2"/><path d="M20 4.5v4.7h-4.7"/><path d="M19.5 12a7.5 7.5 0 0 1-12.8 5.3L4 14.8"/><path d="M4 19.5v-4.7h4.7"/>')
+  };
+
+  /* ---------------- 数据组装 ---------------- */
+  function deckOf(id, filter) {
+    const L = lesson(id);
+    return L.words
+      .map((w, i) => Object.assign({}, w, { key: "w-" + L.id + "-" + i, idx: i }))
+      .filter((w) => {
+        if (filter === "new") return S.status[w.key] !== "known";
+        if (filter === "known") return S.status[w.key] === "known";
+        if (filter === "review") return S.status[w.key] === "review";
+        return true;
+      });
+  }
+
+  function wordSub(w) {
+    return (w.ro ? w.ro + " · " : "") + w.cn;
+  }
+  function exBlock(w) {
+    if (!w.ex) return "";
+    return '<div class="example"><div class="example__ko">' + esc(w.ex) + '</div><div class="example__cn">' + esc(w.exCn) + "</div></div>";
+  }
+
+  function meaningQ(L, w) {
+    const others = shuffle(L.words.filter((x) => x.cn !== w.cn)).slice(0, 3).map((x) => x.cn);
+    return {
+      tag: "VOCAB",
+      q: w.ko,
+      sub: "이 단어의 뜻을 고르세요 · 选择正确的意思",
+      options: shuffle([w.cn].concat(others)),
+      answer: w.cn,
+      why: w.ko + (w.ro ? " (" + w.ro + ")" : "") + " = " + w.cn + (w.ex ? "\n" + w.ex + " — " + w.exCn : "")
+    };
+  }
+  function audioQ(L, w) {
+    const others = shuffle(L.words.filter((x) => x.ko !== w.ko)).slice(0, 3).map((x) => x.ko);
+    return {
+      tag: "LISTENING",
+      q: "",
+      listen: w.ko,
+      sub: "발음을 듣고 맞는 단어를 고르세요 · 听发音，选出对应单词",
+      options: shuffle([w.ko].concat(others)),
+      answer: w.ko,
+      why: w.ko + (w.ro ? " (" + w.ro + ")" : "") + " = " + w.cn
+    };
+  }
+  function buildQuiz(lessonId) {
+    const L = lesson(lessonId);
+    const pool = shuffle(L.words);
+    const items = [];
+    const gq = shuffle(
+      L.grammar.reduce((acc, g) => acc.concat(g.quizzes.map((q) => ({ g: g.title, q }))), [])
+    ).slice(0, 4);
+    const wordNeeded = Math.min(pool.length, 10 - gq.length);
+    const audioN = Math.min(2, Math.max(0, wordNeeded - 1));
+    const meaningN = wordNeeded - audioN;
+    pool.slice(0, meaningN).forEach((w) => items.push(meaningQ(L, w)));
+    pool.slice(meaningN, meaningN + audioN).forEach((w) => items.push(audioQ(L, w)));
+    gq.forEach((x) =>
+      items.push({
+        tag: "GRAMMAR",
+        q: x.q.q,
+        sub: "문법 · " + x.g,
+        options: shuffle(x.q.options.slice()),
+        answer: x.q.answer,
+        why: x.q.why
+      })
+    );
+    return shuffle(items);
+  }
+  function buildGrammarQuiz(g) {
+    return g.quizzes.map((x) => ({
+      tag: "GRAMMAR",
+      q: x.q,
+      sub: g.title + " · " + g.cn,
+      options: shuffle(x.options.slice()),
+      answer: x.answer,
+      why: x.why
+    }));
+  }
+
+  /* ---------------- 视图：公共 ---------------- */
+  function tabsHTML() {
+    const items = [
+      ["home", "首页", ICON.home],
+      ["words", "单词", ICON.words],
+      ["grammar", "语法", ICON.grammar],
+      ["quiz", "测验", ICON.quiz],
+      ["me", "我的", ICON.me]
+    ];
+    const active = S.tab === "lesson" ? "home" : S.tab;
+    return items.map(([k, label, ic]) =>
+      '<button class="tab' + (active === k ? " is-on" : "") + '" data-act="tab" data-tab="' + k + '">' +
+      ic + "<span>" + label + "</span></button>"
+    ).join("");
+  }
+
+  function lessonSwitch() {
+    return (
+      '<div class="lesson-switch">' +
+      LESSONS.map((l) =>
+        '<button class="filter' + (S.lessonId === l.id ? " is-on" : "") + '" data-act="pick-lesson" data-id="' + l.id + '">' +
+        l.no + " " + l.title + "</button>"
+      ).join("") +
+      "</div>"
+    );
+  }
+
+  /* ---------------- 视图：首页 ---------------- */
+  function viewHome() {
+    const known = allKnown();
+    const d = new Date();
+    const week = ["일", "월", "화", "수", "목", "금", "토"][d.getDay()];
+    return (
+      '<div class="topbar">' +
+        '<div class="brand"><span class="brand__mark">서</span>서울대 한국어 2A</div>' +
+        '<div class="streak">' + ICON.fire + '<span class="num">' + S.streak + "</span>일</div>" +
+      "</div>" +
+
+      '<section class="hero fade-in">' +
+        '<div class="hero__text">' +
+          '<div class="hero__kicker">STUDY PLAN · 2A</div>' +
+          '<h1 class="hero__title">매일 10분,<br><em>한국어</em> 루틴</h1>' +
+          '<p class="hero__sub">全 ' + LESSONS.length + " 课 · " + totalWords + " 个单词 · " + totalGrammar + " 个语法点</p>" +
+          '<button class="btn btn--lime" data-act="continue">继续学习 ' + ICON.right + "</button>" +
+        "</div>" +
+        '<div class="cover">' +
+          '<div class="cover__t"><i class="l1">서울대</i><i class="l2">한국어</i></div>' +
+          '<div class="cover__plus">+</div>' +
+          '<div class="cover__hill"></div>' +
+          '<div class="cover__badge">2A</div>' +
+        "</div>" +
+      "</section>" +
+
+      '<div class="stats">' +
+        tile("已掌握", known, totalWords, "个") +
+        tile("今日学习", S.dailyCount, 0, "次") +
+        tile("连续打卡", S.streak, 0, "天") +
+      "</div>" +
+
+      (allReview() > 0
+        ? '<button class="review-bar" data-act="open-review">' +
+            '<span class="review-bar__ico">' + ICON.refresh + "</span>" +
+            '<span class="review-bar__t"><b>不好记专区</b><i>' + allReview() + " 个词还没记牢 · 集中刷一遍</i></span>" +
+            '<span class="review-bar__go">' + ICON.chevron + "</span>" +
+          "</button>"
+        : "") +
+
+      '<div class="daily">' +
+        '<div><div class="daily__ko">' + esc(DAILY_SENTENCE.ko) + '</div>' +
+        '<div class="daily__cn">' + esc(DAILY_SENTENCE.cn) + "</div></div>" +
+        '<button class="daily__spk" data-act="speak" data-text="' + esc(DAILY_SENTENCE.ko) + '">' + ICON.sound + "</button>" +
+      "</div>" +
+
+      '<div class="sec-head"><h2>课程</h2><span>' + week + "요일 · 共 " + LESSONS.length + " 课</span></div>" +
+      LESSONS.map(lessonCard).join("") +
+
+      '<p style="text-align:center;font-size:10.5px;color:#a9b4ac;margin:22px 0 4px;font-weight:600">' +
+        "서울대학교 언어교육원 · " + BOOK.press + "</p>"
+    );
+  }
+
+  function tile(k, v, total, unit) {
+    return (
+      '<div class="stat"><div class="stat__k">' + k + "</div>" +
+      '<div class="stat__v num">' + v +
+      (total ? '<small>/' + total + "</small>" : '<small>' + unit + "</small>") +
+      "</div></div>"
+    );
+  }
+
+  function lessonCard(l) {
+    const known = knownCount(l);
+    const p = pct(known, l.words.length);
+    return (
+      '<button class="lesson" data-act="open-lesson" data-id="' + l.id + '">' +
+        '<div class="lesson__no">' + l.id + "</div>" +
+        '<div class="lesson__row"><h3 class="lesson__title">' + l.title + "<span>" + l.cn + "</span></h3></div>" +
+        '<p class="lesson__desc">' + esc(l.desc) + "</p>" +
+        '<div class="lesson__meta"><span>단어 ' + l.words.length + "</span><span>문법 " + l.grammar.length + "</span><span>" + l.en + "</span></div>" +
+        '<div class="lesson__prog"><span>已掌握 ' + known + "/" + l.words.length + "</span><span>" + p + "%</span></div>" +
+        '<div class="bar"><i style="width:' + p + '%"></i></div>' +
+      "</button>"
+    );
+  }
+
+  /* ---------------- 视图：课程详情 ---------------- */
+  function viewLesson() {
+    const l = lesson(S.lessonId);
+    const known = knownCount(l);
+    const p = pct(known, l.words.length);
+    return (
+      '<div class="page-head">' +
+        '<button class="icon-btn" data-act="tab" data-tab="home">' + ICON.back + "</button>" +
+        "<div><h1>课程</h1><p>" + l.no + " · " + l.cn + "</p></div>" +
+      "</div>" +
+      '<section class="ldetail fade-in">' +
+        '<div class="ldetail__no">' + l.no + " · " + l.en.toUpperCase() + "</div>" +
+        '<div class="ldetail__t">' + l.title + "<span>" + l.cn + "</span></div>" +
+        '<p class="ldetail__d">' + esc(l.desc) + "</p>" +
+        '<div style="margin-top:16px"><div class="lesson__prog" style="color:rgba(255,255,255,.6)"><span>已掌握 ' + known + "/" + l.words.length + "</span><span>" + p + "%</span></div>" +
+        '<div class="bar" style="background:rgba(255,255,255,.14)"><i style="width:' + p + '%"></i></div></div>' +
+      "</section>" +
+
+      '<div class="action-grid">' +
+        '<button class="action" data-act="go-words"><div class="action__ico">' + ICON.words + "</div>" +
+          '<div class="action__t">学单词</div><div class="action__s">' + l.words.length + " 张闪卡 · 可发音</div></button>" +
+        '<button class="action" data-act="go-grammar"><div class="action__ico">' + ICON.grammar + "</div>" +
+          '<div class="action__t">学语法</div><div class="action__s">' + l.grammar.length + " 个语法点</div></button>" +
+        '<button class="action action--wide action--dark" data-act="go-quiz"><div class="action__ico">' + ICON.target + "</div>" +
+          '<div class="action__t">开始测验</div><div class="action__s">10 道题 · 单词 + 语法混合</div></button>' +
+      "</div>" +
+
+      '<div class="sec-head"><h2>本课单词</h2><span>' + l.words.length + " 个</span></div>" +
+      '<div class="list">' +
+        l.words.slice(0, 6).map((w, i) =>
+          '<button class="row" data-act="open-word" data-id="' + i + '">' +
+            '<span class="row__index">' + pad(i + 1) + "</span>" +
+            "<span><span class=\"row__ko\">" + w.ko + '</span><span class="row__cn">' + wordSub(w) + "</span></span>" +
+            '<span class="row__dot' + (S.status["w-" + l.id + "-" + i] === "known" ? "" : " row__dot--off") + '"></span>' +
+          "</button>"
+        ).join("") +
+      "</div>" +
+      (l.words.length > 6
+        ? '<button class="btn btn--ghost btn--block" style="margin-top:10px" data-act="go-words">查看全部 ' + l.words.length + " 个单词</button>"
+        : "") +
+
+      '<div class="sec-head"><h2>本课语法</h2><span>' + l.grammar.length + " 个</span></div>" +
+      (l.grammar.length
+        ? '<div class="list">' + l.grammar.map(grammarCard).join("") + "</div>"
+        : '<div class="empty" style="padding:20px 0"><p>这课的语法还没录入，等教材语法页。</p></div>') +
+      '<div style="height:8px"></div>'
+    );
+  }
+
+  /* ---------------- 视图：单词 ---------------- */
+  function viewWords() {
+    const l = lesson(S.lessonId);
+    const d = deckOf(l.id, S.wordFilter);
+    const known = knownCount(l);
+    const p = pct(known, l.words.length);
+
+    let body;
+    if (S.wordIdx >= d.length) {
+      const rc = reviewCount(l);
+      body =
+        S.wordFilter === "review"
+          ? '<div class="empty fade-in">' +
+              '<div class="empty__ico">' + ICON.trophy + "</div>" +
+              "<h3>" + (rc ? "这组不好记的过完了" : "这课还没有不好记的词") + "</h3>" +
+              "<p>" + (rc ? "还剩 " + rc + " 个没掌握，再刷一遍就记牢了。" : "学单词时点「再看看」，词就会进这里。") + "</p>" +
+              '<button class="btn btn--ghost btn--block" data-act="restart-deck">再复习一遍</button>' +
+            "</div>"
+          : '<div class="empty fade-in">' +
+              '<div class="empty__ico">' + ICON.trophy + "</div>" +
+              "<h3>本组单词过完了</h3>" +
+              "<p>共 " + d.length + " 个单词。趁热做个小测验，记得更牢。</p>" +
+              '<button class="btn btn--green btn--block" data-act="go-quiz">开始测验</button>' +
+              '<button class="btn btn--ghost btn--block" style="margin-top:10px" data-act="restart-deck">再来一遍</button>' +
+            "</div>";
+    } else {
+      const w = d[S.wordIdx];
+      const flipped = S.flipped ? " is-flipped" : "";
+      body =
+        '<div class="quiz-prog" style="margin-top:16px">' +
+          '<div class="quiz-prog__label"><span class="num">' + (S.wordIdx + 1) + " / " + d.length + "</span><span>已掌握 " + known + " · " + l.no + "</span></div>" +
+          '<div class="bar"><i style="width:' + pct(S.wordIdx + 1, d.length) + '%"></i></div>' +
+        "</div>" +
+        '<div class="flash-wrap">' +
+          '<div class="flash' + flipped + '" id="flash" data-act="flip">' +
+            '<div class="face face--front">' +
+              '<div class="face__top">' + (w.pos ? '<span class="pos">' + w.pos + '</span>' : "") + '<span class="hint">点击卡片看释义</span></div>' +
+              '<div class="face__mid"><h2 class="word-ko">' + w.ko + '</h2>' + (w.ro ? '<div class="word-ro">' + w.ro + "</div>" : "") + "</div>" +
+              '<div class="face__bottom"><button class="speak-btn" data-act="speak" data-text="' + esc(w.ko) + '">' + ICON.sound + "</button></div>" +
+            "</div>" +
+            '<div class="face face--back">' +
+              '<div class="face__top">' + (w.pos ? '<span class="pos">' + w.pos + '</span>' : "") + '<span class="hint">' + w.ko + "</span></div>" +
+              '<div class="face__mid"><h2 class="word-cn">' + w.cn + '</h2><div class="word-ro">' + (w.ro ? w.ko + " · " + w.ro : w.ko) + "</div>" +
+                exBlock(w) +
+              "</div>" +
+              '<div class="face__bottom"><button class="speak-btn" data-act="speak" data-text="' + esc(w.ex || w.ko) + '">' + ICON.sound + "</button>" +
+                '<span class="hint" style="align-self:center">' + (w.ex ? "点击喇叭听例句" : "点击喇叭听单词") + "</span></div>" +
+            "</div>" +
+          "</div>" +
+        "</div>" +
+        '<div class="word-tools">' +
+          '<button class="nav-btn" data-act="prev-word"' + (S.wordIdx === 0 ? ' style="opacity:.35"' : "") + ">" + ICON.left + "</button>" +
+          '<button class="btn btn--ghost" data-act="mark-review">再看看</button>' +
+          '<button class="btn btn--green" data-act="mark-known">记住了</button>' +
+          '<button class="nav-btn" data-act="next-word">' + ICON.right + "</button>" +
+        "</div>";
+    }
+
+    return (
+      '<div class="page-head">' +
+        '<button class="icon-btn" data-act="tab" data-tab="home">' + ICON.back + "</button>" +
+        "<div><h1>单词</h1><p>" + l.no + " " + l.title + " · " + l.cn + "</p></div>" +
+        '<button class="icon-btn" style="margin-left:auto" data-act="go-quiz">' + ICON.quiz + "</button>" +
+      "</div>" +
+      lessonSwitch() +
+      '<div class="filter-row">' +
+        ["all", "new", "known", "review"].map((f) =>
+          '<button class="filter' + (S.wordFilter === f ? " is-on" : "") + '" data-act="filter" data-f="' + f + '">' +
+          (f === "all" ? "全部 " + l.words.length
+            : f === "new" ? "未掌握 " + (l.words.length - known)
+            : f === "known" ? "已掌握 " + known
+            : "不好记 " + reviewCount(l)) +
+          "</button>"
+        ).join("") +
+      "</div>" +
+      body
+    );
+  }
+
+  /* ---------------- 视图：语法 ---------------- */
+  function grammarCard(g, i) {
+    return (
+      '<button class="gcard" data-act="open-grammar" data-id="' + g.id + '">' +
+        '<div class="gcard__no">GRAMMAR ' + (i + 1) + "</div>" +
+        '<div class="gcard__t">' + g.title + "</div>" +
+        '<div class="gcard__s">' + g.cn + " · " + g.summary.replace(/。$/, "") + "</div>" +
+        '<div class="gcard__go">' + ICON.chevron + "</div>" +
+      "</button>"
+    );
+  }
+
+  function viewGrammar() {
+    const l = lesson(S.lessonId);
+    if (S.grammarId) return viewGrammarDetail();
+
+    return (
+      '<div class="page-head">' +
+        '<button class="icon-btn" data-act="tab" data-tab="home">' + ICON.back + "</button>" +
+        "<div><h1>语法</h1><p>" + l.no + " " + l.title + " · " + l.grammar.length + " 个语法点</p></div>" +
+      "</div>" +
+      lessonSwitch() +
+      (l.grammar.length
+        ? '<div class="list" style="margin-top:16px">' + l.grammar.map((g, i) => grammarCard(g, i)).join("") + "</div>"
+        : '<div class="empty" style="padding:28px 0"><p>这课的语法还没录入，等教材语法页。</p></div>') +
+      '<div style="height:8px"></div>'
+    );
+  }
+
+  function viewGrammarDetail() {
+    const l = lesson(S.lessonId);
+    const g = l.grammar.find((x) => x.id === S.grammarId) || l.grammar[0];
+    return (
+      '<div class="page-head">' +
+        '<button class="icon-btn" data-act="close-grammar">' + ICON.back + "</button>" +
+        "<div><h1>语法</h1><p>" + l.no + " · " + g.cn + "</p></div>" +
+      "</div>" +
+      '<section class="grammar-hero fade-in">' +
+        '<div class="cn">' + g.cn + "</div>" +
+        "<h2>" + g.title + "</h2>" +
+        '<div class="form">' + g.form + "</div>" +
+        "<p>" + esc(g.summary) + "</p>" +
+      "</section>" +
+
+      '<div class="block-title">核心规则</div>' +
+      '<div class="point-list">' +
+        g.points.map((p, i) => '<div class="point"><b>' + (i + 1) + "</b><span>" + esc(p) + "</span></div>").join("") +
+      "</div>" +
+
+      '<div class="block-title">例句</div>' +
+      g.examples.map((e) =>
+        '<div class="ex"><div class="ex__body"><div class="ex__ko">' + esc(e.ko) + '</div><div class="ex__cn">' + esc(e.cn) + "</div></div>" +
+        '<button class="speak-btn" data-act="speak" data-text="' + esc(e.ko) + '">' + ICON.sound + "</button></div>"
+      ).join("") +
+
+      '<div class="block-title">易错提醒</div>' +
+      '<div class="tip">' + ICON.fire + "<span>" + esc(g.tip) + "</span></div>" +
+
+      '<button class="btn btn--green btn--block" style="margin-top:18px" data-act="practice-grammar" data-id="' + g.id + '">' +
+        "练习这个语法点 · " + g.quizzes.length + " 题" + "</button>" +
+      '<div style="height:8px"></div>'
+    );
+  }
+
+  /* ---------------- 视图：测验 ---------------- */
+  function viewQuiz() {
+    if (Q) return viewQuizRun();
+
+    const l = lesson(S.lessonId);
+    const best = S.best[l.id];
+    return (
+      '<div class="page-head">' +
+        '<button class="icon-btn" data-act="tab" data-tab="home">' + ICON.back + "</button>" +
+        "<div><h1>测验</h1><p>检验一下学习成果</p></div>" +
+      "</div>" +
+      lessonSwitch() +
+      '<div class="quiz-intro fade-in">' +
+        '<div class="quiz-intro__ico">' + ICON.target + "</div>" +
+        "<h2>" + l.no + " " + l.title + " 测验</h2>" +
+        "<p>最多 10 道题：单词释义、听音选词、语法填空混合出题，答完立刻看解析。</p>" +
+        '<div class="quiz-meta">' +
+          "<div><b>10</b><span>题目</span></div>" +
+          "<div><b>" + (best != null ? best : "–") + "</b><span>最高分</span></div>" +
+          "<div><b>" + l.words.length + "</b><span>单词量</span></div>" +
+        "</div>" +
+        '<button class="btn btn--lime btn--block" data-act="start-quiz">开始测验</button>' +
+      "</div>" +
+      '<div class="sec-head"><h2>语法小测</h2><span>单项练习</span></div>' +
+      '<div class="list">' +
+        l.grammar.map((g) =>
+          '<button class="row" data-act="practice-grammar" data-id="' + g.id + '">' +
+            '<span class="row__dot"></span>' +
+            "<span><span class=\"row__ko\">" + g.title + '</span><span class="row__cn">' + g.cn + " · " + g.quizzes.length + " 题</span></span>" +
+            '<span class="row__arrow">' + ICON.chevron + "</span>" +
+          "</button>"
+        ).join("") +
+      "</div>" +
+      '<div style="height:8px"></div>'
+    );
+  }
+
+  function viewQuizRun() {
+    const total = Q.items.length;
+    if (Q.done) return viewResult();
+
+    const it = Q.items[Q.i];
+    const picked = Q.picked;
+    const correctIdx = it.options.indexOf(it.answer);
+
+    return (
+      '<div class="page-head">' +
+        '<button class="icon-btn" data-act="quit-quiz">' + ICON.back + "</button>" +
+        "<div><h1>测验</h1><p>" + (Q.mode === "grammar" ? "语法小测" : lesson(Q.lessonId).no + " 综合测验") + "</p></div>" +
+      "</div>" +
+      '<div class="quiz-prog" style="margin-top:16px">' +
+        '<div class="quiz-prog__label"><span class="num">' + (Q.i + 1) + " / " + total + "</span><span>已答对 " + Q.score + "</span></div>" +
+        '<div class="bar"><i style="width:' + pct(Q.i, total) + '%"></i></div>' +
+      "</div>" +
+      '<div class="qcard">' +
+        '<div class="qtag">' + it.tag + "</div>" +
+        (it.tag === "LISTENING"
+          ? '<div class="qtext">듣기 문제</div>' +
+            '<button class="speak-btn" style="margin:16px 0 10px;width:64px;height:64px" data-act="speak" data-text="' + esc(it.listen) + '">' +
+            ICON.sound + "</button>"
+          : '<div class="qtext' + (it.tag === "VOCAB" ? " qtext--ko" : "") + '">' + esc(it.q) + "</div>") +
+        '<div class="qsub">' + esc(it.sub) + "</div>" +
+        '<div class="opts">' +
+          it.options.map((o, i) => {
+            let cls = "";
+            if (picked !== null) {
+              if (i === correctIdx) cls = " is-right";
+              else if (i === picked) cls = " is-wrong";
+              else cls = " is-dim";
+            }
+            return '<button class="opt' + cls + '" data-act="answer" data-i="' + i + '">' +
+              '<span class="opt__k">' + "ABCD"[i] + "</span><span>" + esc(o) + "</span></button>";
+          }).join("") +
+        "</div>" +
+        (picked !== null
+          ? '<div class="feedback' + (picked === correctIdx ? "" : " feedback--bad") + '">' +
+            "<b>" + (picked === correctIdx ? "정답이에요! 答对了" : "아쉬워요 — 正确答案：" + esc(it.answer)) + "</b>" +
+            esc(it.why).replace(/\n/g, "<br>") + "</div>" +
+            '<button class="btn ' + (picked === correctIdx ? "btn--green" : "btn--dark") + ' btn--block" style="margin-top:14px" data-act="next-q">' +
+            (Q.i + 1 >= total ? "查看结果" : "下一题") + "</button>"
+          : "") +
+      "</div>" +
+      '<div style="height:8px"></div>'
+    );
+  }
+
+  function viewResult() {
+    const total = Q.items.length;
+    const p = pct(Q.score, total);
+    const msg = p >= 90 ? "완벽해요! 太稳了" : p >= 70 ? "잘했어요! 继续保持" : p >= 50 ? "거의 다 왔어요" : "다시 한 번 볼까요?";
+    return (
+      '<div class="page-head">' +
+        '<button class="icon-btn" data-act="quit-quiz">' + ICON.back + "</button>" +
+        "<div><h1>测验结果</h1><p>" + (Q.mode === "grammar" ? "语法小测" : lesson(Q.lessonId).no + " 综合测验") + "</p></div>" +
+      "</div>" +
+      '<div class="card result fade-in" style="margin-top:16px;padding:24px">' +
+        '<div class="result__ring" style="--p:' + p + '">' +
+          '<div class="result__score num">' + Q.score + "<small>/ " + total + " 题</small></div>" +
+        "</div>" +
+        "<h2>" + msg + "</h2>" +
+        "<p>本次获得 " + Q.score * 8 + " 学习值（XP）" +
+          (Q.best ? "，刷新了本课最高分 🎉" : "") + "</p>" +
+        '<button class="btn btn--lime btn--block" data-act="retry-quiz">再测一次</button>' +
+        '<button class="btn btn--ghost btn--block" style="margin-top:10px" data-act="quit-quiz">回到测验首页</button>' +
+      "</div>" +
+      '<div style="height:8px"></div>'
+    );
+  }
+
+  /* ---------------- 视图：我的 ---------------- */
+  function viewMe() {
+    const known = allKnown();
+    const learnedG = Object.keys(S.seen).length;
+    return (
+      '<div class="topbar"><div class="brand"><span class="brand__mark">서</span>学习记录</div>' +
+        '<div class="streak">' + ICON.fire + '<span class="num">' + S.streak + "</span>일</div></div>" +
+      '<section class="me-head fade-in">' +
+        '<div class="me-head__row">' +
+          '<div class="avatar">한</div>' +
+          "<div><h2>한국어 학습자</h2><p>" + BOOK.title + " · 全 " + LESSONS.length + " 课</p></div>" +
+        "</div>" +
+        '<div class="stats" style="margin-top:16px">' +
+          tile("学习值", S.xp, 0, "XP") +
+          tile("已掌握", known, totalWords, "个") +
+          tile("连续", S.streak, 0, "天") +
+        "</div>" +
+      "</section>" +
+
+      "<div class=\"block-title\">课程进度</div>" +
+      '<div class="ring-row">' +
+        LESSONS.map((l) =>
+          '<div class="ring-card">' +
+            '<div class="ring" style="--p:' + pct(knownCount(l), l.words.length) + '"><b>' + pct(knownCount(l), l.words.length) + "%</b></div>" +
+            '<div><div class="ring-card__t">' + l.no + " " + l.title + "</div>" +
+            '<div class="ring-card__s">单词 ' + knownCount(l) + "/" + l.words.length + " · 语法 " + l.grammar.length + "</div></div>" +
+          "</div>"
+        ).join("") +
+      "</div>" +
+
+      "<div class=\"block-title\">学习统计</div>" +
+      '<div class="list">' +
+        row("语法点已学", learnedG + " / " + totalGrammar, ICON.grammar) +
+        row("单词总量", totalWords + " 个", ICON.words) +
+        row("今日学习次数", S.dailyCount + " 次", ICON.trophy) +
+      "</div>" +
+      "<div class=\"block-title\">备份与恢复</div>" +
+      backupCard() +
+      "<div class=\"block-title\">发音</div>" +
+      ttsCard() +
+      '<button class="danger" data-act="reset">清空学习记录</button>' +
+      '<p style="text-align:center;font-size:10.5px;color:#a9b4ac;margin:18px 0 4px;font-weight:600">数据保存在本机浏览器中 · 不上传</p>'
+    );
+  }
+  function ttsStatusText() {
+    const v = pickKoreanVoice();
+    const mode = S.tts || "auto";
+    if (mode === "online") return "在线发音 · 有道音频（需要联网）";
+    if (!TTS.voices.length) return "正在检测系统语音…";
+    const label = koVoiceLabel();
+    if (v && label) return "系统语音 · " + label;
+    return "未检测到韩语语音包 → 自动改用在线发音";
+  }
+
+  function ttsCard() {
+    const mode = S.tts || "auto";
+    const seg = [["auto", "自动"], ["system", "系统"], ["online", "在线"]]
+      .map(([v, label]) =>
+        '<button class="seg__i' + (mode === v ? " is-on" : "") + '" data-act="tts" data-v="' + v + '">' + label + "</button>"
+      ).join("");
+    return (
+      '<div class="tts-card">' +
+        '<div class="tts-head"><span>发音引擎</span><div class="seg">' + seg + "</div></div>" +
+        '<div class="tts-status">' + ICON.sound + "<span>" + esc(ttsStatusText()) + "</span></div>" +
+        '<button class="btn btn--ghost btn--block" style="margin-top:12px" data-act="speak" data-text="안녕하세요">试听「안녕하세요」</button>' +
+        '<p class="tts-hint">想要离线发音：Windows 设置 → 时间和语言 → 语言 → 添加「한국어」，勾选“语音”。装好后重开浏览器即可。</p>' +
+      "</div>"
+    );
+  }
+
+  function backupCard() {
+    return (
+      '<div class="tts-card">' +
+        '<button class="btn btn--ghost btn--block" data-act="open-backup">备份 / 恢复进度</button>' +
+        '<p class="tts-hint">换手机、换文件名、清过缓存之后，用这段代码恢复进度。</p>' +
+      "</div>"
+    );
+  }
+
+  function viewBackup() {
+    return (
+      '<div class="page-head">' +
+        '<button class="icon-btn" data-act="tab" data-tab="me">' + ICON.back + "</button>" +
+        "<div><h1>备份</h1><p>导出或恢复学习进度</p></div>" +
+      "</div>" +
+      '<div class="block-title">我的进度代码</div>' +
+      '<textarea class="code-box" id="export-box" readonly>' + exportCode() + "</textarea>" +
+      '<button class="btn btn--ghost btn--block" style="margin-top:10px" data-act="copy-code">复制这段代码</button>' +
+      '<div class="block-title">恢复进度</div>' +
+      '<textarea class="code-box" id="import-box" placeholder="把之前复制的代码整段粘到这里"></textarea>' +
+      '<button class="btn btn--green btn--block" style="margin-top:10px" data-act="do-import">导入</button>' +
+      '<p class="tts-hint">导入会覆盖当前进度。代码是一长串字母和数字，换行、空格会自动忽略。</p>' +
+      '<div style="height:8px"></div>'
+    );
+  }
+
+  function exportCode() {
+    return btoa(unescape(encodeURIComponent(JSON.stringify(S))));
+  }
+  function importCode(code) {
+    const clean = String(code).replace(/\s+/g, "");
+    const json = decodeURIComponent(escape(atob(clean)));
+    const obj = JSON.parse(json);
+    if (!obj || typeof obj !== "object" || !obj.status) throw new Error("bad");
+    S = Object.assign(defState(), obj);
+    S.tab = "me";
+    save();
+    return true;
+  }
+
+  function row(t, s, ic) {
+    return '<div class="row" style="cursor:default"><span class="row__index" style="color:#9ccc3c;width:22px">' + ic + "</span>" +
+      "<span><span class=\"row__ko\" style=\"font-size:13px\">" + t + '</span><span class="row__cn">' + s + "</span></span></div>";
+  }
+
+  /* ---------------- 渲染 ---------------- */
+  function viewKey() {
+    return S.tab + (S.tab === "grammar" && S.grammarId ? ":" + S.grammarId : "") +
+      (S.tab === "words" ? ":" + S.lessonId + ":" + S.wordFilter : "");
+  }
+
+  function html() {
+    switch (S.tab) {
+      case "lesson": return viewLesson();
+      case "words": return viewWords();
+      case "grammar": return viewGrammar();
+      case "quiz": return viewQuiz();
+      case "me": return viewMe();
+      case "backup": return viewBackup();
+      default: return viewHome();
+    }
+  }
+
+  function render() {
+    const scr = $("#screen");
+    if (currentKey) scrollMem[currentKey] = scr.scrollTop;
+    const key = viewKey();
+    scr.innerHTML = html();
+    scr.scrollTop = key === currentKey ? scrollMem[key] || 0 : 0;
+    currentKey = key;
+    booted = true;
+    const tb = $("#tabbar");
+    if (tb) tb.innerHTML = tabsHTML();
+  }
+
+  /* ---------------- 交互 ---------------- */
+  document.addEventListener("click", function (e) {
+    const t = e.target.closest("[data-act]");
+    if (!t) return;
+    const act = t.dataset.act;
+
+    switch (act) {
+      case "tab": {
+        const k = t.dataset.tab;
+        if (k === S.tab && !S.grammarId) return;
+        S.tab = k;
+        S.grammarId = null;
+        if (k === "quiz") Q = null;
+        save(); render(); break;
+      }
+      case "continue": {
+        S.tab = "lesson"; save(); render(); break;
+      }
+      case "open-lesson": {
+        S.lessonId = Number(t.dataset.id);
+        S.wordIdx = 0; S.flipped = false;
+        S.tab = "lesson"; save(); render(); break;
+      }
+      case "pick-lesson": {
+        S.lessonId = Number(t.dataset.id);
+        S.wordIdx = 0; S.flipped = false;
+        S.grammarId = null;
+        save(); render(); break;
+      }
+      case "go-words": {
+        S.tab = "words"; S.wordIdx = 0; S.flipped = false; save(); render(); break;
+      }
+      case "go-grammar": {
+        S.tab = "grammar"; S.grammarId = null; save(); render(); break;
+      }
+      case "go-quiz": {
+        S.tab = "quiz"; Q = null; save(); render(); break;
+      }
+      case "open-word": {
+        S.tab = "words"; S.wordFilter = "all"; S.wordIdx = Number(t.dataset.id);
+        S.flipped = false; render(); break;
+      }
+      case "filter": {
+        S.wordFilter = t.dataset.f; S.wordIdx = 0; S.flipped = false; render(); break;
+      }
+      case "flip": {
+        const f = $("#flash");
+        if (f) { f.classList.toggle("is-flipped"); S.flipped = !S.flipped; }
+        break;
+      }
+      case "speak": {
+        e.stopPropagation();
+        speak(t.dataset.text, t);
+        break;
+      }
+      case "tts": {
+        S.tts = t.dataset.v;
+        save(); render();
+        speak("안녕하세요", $('.tts-card .btn'));
+        break;
+      }
+      case "open-backup": {
+        S.tab = "backup"; save(); render(); break;
+      }
+      case "copy-code": {
+        const box = $("#export-box");
+        if (!box) break;
+        box.focus();
+        try { box.setSelectionRange(0, box.value.length); } catch (e) {}
+        let ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) {}
+        if (ok) { toast("已复制，存到微信收藏里"); break; }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(box.value).then(
+            function () { toast("已复制，存到微信收藏里"); },
+            function () { toast("复制不了，长按上面的框手动选"); }
+          );
+        } else {
+          toast("复制不了，长按上面的框手动选");
+        }
+        break;
+      }
+      case "do-import": {
+        const box = $("#import-box");
+        const code = box ? box.value : "";
+        if (!code.trim()) { toast("先把代码粘进来"); break; }
+        try {
+          importCode(code);
+          render();
+          toast("已恢复：掌握 " + allKnown() + " 词 · 学习值 " + S.xp + " XP");
+        } catch (e) {
+          toast("代码不对：确认复制完整");
+        }
+        break;
+      }
+      case "open-review": {
+        const target = LESSONS.find((x) => reviewCount(x) > 0);
+        if (!target) { toast("还没有「再看看」的单词，学单词时点一下就会进来"); break; }
+        S.tab = "words"; S.lessonId = target.id; S.wordFilter = "review";
+        S.wordIdx = 0; S.flipped = false; save(); render(); break;
+      }
+      case "mark-known": {
+        const w = currentWord();
+        if (!w) return;
+        const leavesDeck = S.wordFilter === "review";
+        S.status[w.key] = "known";
+        S.xp += 5; S.dailyCount++;
+        if (leavesDeck) { S.flipped = false; save(); render(); }
+        else advance();
+        break;
+      }
+      case "mark-review": {
+        const w = currentWord();
+        if (!w) return;
+        S.status[w.key] = "review";
+        S.xp += 2; S.dailyCount++;
+        advance(); break;
+      }
+      case "next-word": {
+        S.wordIdx++; S.flipped = false; save(); render(); break;
+      }
+      case "prev-word": {
+        S.wordIdx = Math.max(0, S.wordIdx - 1); S.flipped = false; save(); render(); break;
+      }
+      case "restart-deck": {
+        S.wordIdx = 0; S.flipped = false; save(); render(); break;
+      }
+      case "open-grammar": {
+        S.grammarId = t.dataset.id;
+        S.seen[t.dataset.id] = true;
+        save(); render(); break;
+      }
+      case "close-grammar": {
+        S.grammarId = null; save(); render(); break;
+      }
+      case "practice-grammar": {
+        const g = lesson(S.lessonId).grammar.find((x) => x.id === t.dataset.id);
+        if (!g) return;
+        S.seen[g.id] = true;
+        S.tab = "quiz";
+        Q = { items: buildGrammarQuiz(g), i: 0, score: 0, picked: null, done: false, mode: "grammar", lessonId: lesson(S.lessonId).id };
+        S.grammarId = null;
+        save(); render(); break;
+      }
+      case "start-quiz": {
+        S.tab = "quiz";
+        Q = { items: buildQuiz(S.lessonId), i: 0, score: 0, picked: null, done: false, mode: "lesson", lessonId: S.lessonId };
+        render(); break;
+      }
+      case "answer": {
+        if (!Q || Q.picked !== null) return;
+        const idx = Number(t.dataset.i);
+        Q.picked = idx;
+        if (Q.items[Q.i].options[idx] === Q.items[Q.i].answer) Q.score++;
+        S.dailyCount++;
+        save();
+        render();
+        break;
+      }
+      case "next-q": {
+        if (!Q) return;
+        if (Q.i + 1 >= Q.items.length) {
+          Q.done = true;
+          Q.best = finishQuiz();
+        } else {
+          Q.i++; Q.picked = null;
+        }
+        render(); break;
+      }
+      case "retry-quiz": {
+        const gid = Q && Q.mode === "grammar" ? null : Q.lessonId;
+        Q = gid
+          ? { items: buildQuiz(gid), i: 0, score: 0, picked: null, done: false, mode: "lesson", lessonId: gid }
+          : null;
+        if (!Q) { S.tab = "quiz"; }
+        render(); break;
+      }
+      case "quit-quiz": {
+        Q = null; S.tab = "quiz"; render(); break;
+      }
+      case "reset": {
+        if (window.confirm("确定要清空所有学习记录吗？此操作不可恢复。")) {
+          S = defState();
+          Q = null;
+          save(); render();
+        }
+        break;
+      }
+      default: break;
+    }
+  });
+
+  function currentWord() {
+    const d = deckOf(S.lessonId, S.wordFilter);
+    return d[S.wordIdx] || null;
+  }
+  function advance() {
+    S.wordIdx++;
+    S.flipped = false;
+    save();
+    render();
+  }
+  function finishQuiz() {
+    if (Q.mode !== "lesson") { S.xp += Q.score * 8; save(); return false; }
+    const prev = S.best[Q.lessonId];
+    const isBest = prev == null || Q.score > prev;
+    if (isBest) S.best[Q.lessonId] = Q.score;
+    S.xp += Q.score * 8;
+    save();
+    return isBest && prev != null;
+  }
+
+  /* 键盘操作 */
+  document.addEventListener("keydown", function (e) {
+    if (S.tab !== "words") return;
+    if (e.code === "Space") { e.preventDefault(); const f = $("#flash"); if (f) { f.classList.toggle("is-flipped"); S.flipped = !S.flipped; } }
+    else if (e.code === "ArrowRight") { S.wordIdx++; S.flipped = false; save(); render(); }
+    else if (e.code === "ArrowLeft") { S.wordIdx = Math.max(0, S.wordIdx - 1); S.flipped = false; save(); render(); }
+  });
+
+  /* ---------------- 启动 ---------------- */
+  document.addEventListener("DOMContentLoaded", function () {
+    ensureDay();
+    render();
+  });
+  if (document.readyState !== "loading") {
+    ensureDay();
+    render();
+  }
+})();
+
+</script>
+</body>
+</html>
