@@ -2889,11 +2889,16 @@ const DAILY_SENTENCE = {
     setTimeout(() => {
       if (!started) failover();
     }, grace);
-    // 先 cancel 再 speak 之间留一点间隔，避免 Chromium 丢句
-    setTimeout(() => {
-      if (token !== TTS.token) return;
+    // iOS Safari 要求 speak() 落在用户手势的调用栈里，不能延迟；其他浏览器留一点间隔避免丢句
+    const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent);
+    if (isIOS) {
       try { speechSynthesis.speak(u); } catch (e) { failover(); }
-    }, 40);
+    } else {
+      setTimeout(() => {
+        if (token !== TTS.token) return;
+        try { speechSynthesis.speak(u); } catch (e) { failover(); }
+      }, 40);
+    }
   }
 
   function speak(text, btn) {
