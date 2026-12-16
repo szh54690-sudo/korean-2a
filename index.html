@@ -2903,6 +2903,7 @@ const DAILY_SENTENCE = {
 
   function speak(text, btn) {
     if (!text) return;
+    text = String(text).replace(/\s*\/\s*/g, ", ");
     const token = ++TTS.token;
     waitState(btn);
     const mode = S.tts || "auto";
